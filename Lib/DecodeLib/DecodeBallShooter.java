@@ -114,7 +114,10 @@ public class DecodeBallShooter implements FTCRobotSubsystem {
         shooterMotor.runAtRPMForLongShot();
         setHoodPosition(HoodPositions.LONG);
     }
-
+    public void shootMedium() {
+        shooterMotor.runAtRPMForMediumShot();
+        setHoodPosition(HoodPositions.SHORT);
+    }
     public void shootShort() {
         shooterMotor.runAtRPMForShortShot();
         setHoodPosition(HoodPositions.SHORT);

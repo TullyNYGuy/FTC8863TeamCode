@@ -400,7 +400,7 @@ public class DecodeGamepad {
             // put the command to be executed here
             //robot.robotModes.setMaxDrivingPower(1.0);
             //robot.intakeBucketController.intakeLowAltitude();
-
+            robot.ballShooter.shootMedium();
         }
 
         if (gamepad2DpadUp.buttonPress(gamepad2.dpad_up)) {
