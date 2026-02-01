@@ -21,7 +21,7 @@ public class DecodeSorterContoller implements FTCRobotSubsystem {
     //
     //*********************************************************************************************
 
-    private enum Commands {
+    public enum Commands {
         SHOOT_ONE,
         SHOOT_TWO,
         SHOOT_THREE,
@@ -32,6 +32,10 @@ public class DecodeSorterContoller implements FTCRobotSubsystem {
     }
 
     private Commands currentCommand = Commands.NO_COMMAND;
+
+    public Commands getCurrentCommand() {
+        return currentCommand;
+    }
 
     private enum RampDownStates {
         WAITING_FOR_RAMP_DOWN,
@@ -269,7 +273,7 @@ public class DecodeSorterContoller implements FTCRobotSubsystem {
     //*********************************************************************************************
     //          State machine
     //*********************************************************************************************
-    private enum SorterState {
+    public enum SorterState {
         EMPTY_EMPTY_EMPTY,
         ARTIFACT_EMPTY_EMPTY,
         ARTIFACT_ARTIFACT_EMPTY,
@@ -282,11 +286,16 @@ public class DecodeSorterContoller implements FTCRobotSubsystem {
     }
 
     private SorterState currentState = SorterState.EMPTY_EMPTY_EMPTY;
+
+    public SorterState getCurrentState() {
+        return currentState;
+    }
     /**
      * sorterSlotStatus is used to track where the artifacts are. It is used for debug and displayed
      * on the driver station
      */
     private SorterState sorterSlotStatus = currentState;
+
 
     public SorterState getSorterSlotStatus() {
         return sorterSlotStatus;

@@ -161,7 +161,9 @@ public class DecodeTeleop extends LinearOpMode {
 
             // feedback on the driver station
 
-            gamepad.displayGamepad1JoystickValues(telemetry);
+            //gamepad.displayGamepad1JoystickValues(telemetry);
+            telemetry.addData("Sorter State : ", robot.sorterController.getCurrentState().toString());
+            telemetry.addData("Sorter Command : ", robot.sorterController.getCurrentCommand().toString());
             telemetry.addData("Robot Pose X: ", robot.mecanumDrive.pinpoint.getPosition().getX(DistanceUnit.INCH));
             telemetry.addData("Robot Pose Y: ", robot.mecanumDrive.pinpoint.getPosition().getY(DistanceUnit.INCH));
             telemetry.addData("Robot Pose Heading: ", robot.mecanumDrive.pinpoint.getPosition().getHeading(AngleUnit.DEGREES));
