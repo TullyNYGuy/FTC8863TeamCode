@@ -169,6 +169,7 @@ public class DecodeTeleop extends LinearOpMode {
             telemetry.addData("Robot Pose Heading: ", robot.mecanumDrive.pinpoint.getPosition().getHeading(AngleUnit.DEGREES));
             telemetry.addData("", "");
             telemetry.addData(">", "Press Stop to end.");
+            telemetry.addData("Sorter Motor Position: ", robot.sorterMotor.getPositionInTermsOfAttachment());
             telemetry.update();
 
             idle();
