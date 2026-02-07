@@ -254,6 +254,7 @@ public class DecodeSorterMotor implements FTCRobotSubsystem {
         return result;
     }
     public void resetEncoder() {
+        lastRequestedPosition = 0;
         sorterMotor.resetEncoder();
     }
     @Override

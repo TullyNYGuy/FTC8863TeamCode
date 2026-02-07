@@ -26,7 +26,8 @@ public class DecodeSorterController implements FTCRobotSubsystem {
         NO_COMMAND,
         PREPARE_TO_INTAKE,
         INTAKE,
-        INTAKE_OFF;
+        INTAKE_OFF,
+        READJUST_SORTER;
     }
 
     private Commands currentCommand = Commands.NO_COMMAND;
@@ -269,9 +270,27 @@ public class DecodeSorterController implements FTCRobotSubsystem {
             logComment("intake off command rejected");
         }
     }
+    public void readjustSorter() {
+      currentCommand = Commands.READJUST_SORTER;
+    }
+
 
     public boolean isPreloadFinished() {
         if (currentState == SorterState.ARTIFACT_ARTIFACT_ARTIFACT) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    public boolean isTwoShootComplete() {
+        if (currentState == SorterState.EMPTY_ARTIFACT_EMPTY) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    public boolean isOneShootComplete() {
+        if (currentState == SorterState.EMPTY_EMPTY_EMPTY) {
             return true;
         } else {
             return false;
@@ -868,6 +887,28 @@ public class DecodeSorterController implements FTCRobotSubsystem {
                 break;
         }
     }
+    private enum RealignSorter{
+        WAIT_FOR_SORTER_TO_MOVE,
+        DONE;
+    }
+    private RealignSorter realignSorterState = RealignSorter.WAIT_FOR_SORTER_TO_MOVE;
+    private SorterState nextStateAfterRealignDone;
+    private void setupRealignSorter(SorterState stateToReturnTo) {
+        nextStateAfterRealignDone = stateToReturnTo;
+    }
+    private void updateRealignSorter() {
+        switch (realignSorterState) {
+            case WAIT_FOR_SORTER_TO_MOVE:
+                if (sorterMotor.isMovementComplete()) {
+                    sorterMotor.resetEncoder();
+                    currentState = nextStateAfterRealignDone;
+                }
+                break;
+            case DONE:
+                break;
+        }
+    }
+
 
     @Override
     public String getName() {

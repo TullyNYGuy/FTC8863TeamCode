@@ -97,10 +97,10 @@ public class DecodeFindShooterMotorPIDFForSDK extends LinearOpMode {
 
             // adjust RPM
             if (gamepad1.dpadLeftWasPressed()) {
-                nextRPM = nextRPM + fineRPMAdjustment;
+                nextRPM = 3300;
             }
             if (gamepad1.dpadRightWasPressed()) {
-                nextRPM = nextRPM - fineRPMAdjustment;
+                nextRPM = 4500;
             }
             if (gamepad1.dpadUpWasPressed()) {
                 nextRPM = nextRPM + courseRPMAdjustment;
@@ -123,7 +123,7 @@ public class DecodeFindShooterMotorPIDFForSDK extends LinearOpMode {
             telemetry.addData("right stick button ", "send kP");
             telemetry.addLine();
             telemetry.addData("gamepad 1 dpad up/down: +/- RPM ", courseRPMAdjustment);
-            telemetry.addData("gamepad 1 dpad left/right: +/- ", fineRPMAdjustment);
+            telemetry.addData("gamepad 1 dpad left/right: ", "3300/4500");
             telemetry.addData("gamepad 1 left stick button ", " send RPM");
             telemetry.addLine();
             telemetry.addData("Current kF ", currentkF);

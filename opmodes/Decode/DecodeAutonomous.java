@@ -9,7 +9,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
-import org.firstinspires.ftc.teamcode.Lib.DecodeLib.Autonomous.DecodeAutoRedRight;
+import org.firstinspires.ftc.teamcode.Lib.DecodeLib.Autonomous.DecodeAutoNonGoalSide;
 import org.firstinspires.ftc.teamcode.Lib.DecodeLib.Autonomous.DecodeAutonomousStateMachine;
 import org.firstinspires.ftc.teamcode.Lib.DecodeLib.DecodeBallShooter;
 import org.firstinspires.ftc.teamcode.Lib.DecodeLib.DecodeGamepad;
@@ -82,7 +82,9 @@ public class DecodeAutonomous extends LinearOpMode {
         robot.turntableTrackingController.setPipelineNumber(DecodeShotDistance.ShotType.LONG);
 
         // put the autonomous state machine here.
-        autonomousStateMachine = new DecodeAutoRedRight(robot);
+        autonomousStateMachine = new DecodeAutoNonGoalSide(robot);
+        autonomousStateMachine.setDataLog(dataLog);
+        autonomousStateMachine.enableDataLogging();
 
         telemetry.addData("Initializing ...", "Wait for it ...");
         telemetry.update();
@@ -140,12 +142,6 @@ public class DecodeAutonomous extends LinearOpMode {
         robot.loopTimer.startLoopTimer();
         dataLog.logData("Auto start");
         timer.reset();
-        // Turn off the webcam and pipeline processing to save CPU cycles
-        //robot.webcam.closeCamera();
-        robot.mecanumDrive.rightBack.setPower(1.0);
-        robot.mecanumDrive.rightFront.setPower(1.0);
-        robot.mecanumDrive.leftBack.setPower(1.0);
-        robot.mecanumDrive.leftFront.setPower(1.0);
 
         // Start the state machine
         boolean autoDone = false;
@@ -156,14 +152,6 @@ public class DecodeAutonomous extends LinearOpMode {
             // update the robot and the state machine
             robot.update();
             autonomousStateMachine.update();
-
-            if (timer.milliseconds() > 500 && autoDone == false) {
-                robot.mecanumDrive.rightBack.setPower(0);
-                robot.mecanumDrive.rightFront.setPower(0);
-                robot.mecanumDrive.leftBack.setPower(0);
-                robot.mecanumDrive.leftFront.setPower(0);
-                autoDone = true;
-            }
             telemetry.update();
 
             idle();

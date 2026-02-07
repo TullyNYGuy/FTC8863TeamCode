@@ -32,6 +32,20 @@ public class DecodeShooterMotor implements FTCRobotSubsystem {
         REVERSE
     }
 
+    public enum ControlMode {
+        CUSTOM_PIDF,
+        STANDARD
+    }
+    private ControlMode controlMode = ControlMode.STANDARD;
+
+    public void setControlMode(ControlMode controlMode) {
+        PIDFCoefficients pidfCoefficients;
+        this.controlMode = controlMode;
+        if (controlMode == ControlMode.CUSTOM_PIDF) {
+            pidfCoefficients = new PIDFCoefficients(0, 0,0, 0);
+            shooterMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
+        }
+    }
     //*********************************************************************************************
     //          PRIVATE DATA FIELDS
     //
@@ -49,6 +63,7 @@ public class DecodeShooterMotor implements FTCRobotSubsystem {
     // getPositionInTermsOfAttachment
     //*********************************************************************************************
     private double RPM;
+    private double RPMTolerance=300;
 
     public double getCommandedRPM() {
         return RPM;
@@ -176,6 +191,14 @@ public class DecodeShooterMotor implements FTCRobotSubsystem {
     public void runAtRPMForShortShot() {
         logCommand("run for short shot");
         setRPM(3300);
+    }
+    public boolean isShooterMotorAtCorrectSpeed() {
+        if (getActualRPM() <= getCommandedRPM()+RPMTolerance && getActualRPM() >= getCommandedRPM()-RPMTolerance) {
+            return true;
+        }
+        else {
+            return false;
+        }
     }
 
     public void off(){

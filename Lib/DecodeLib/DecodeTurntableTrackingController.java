@@ -27,6 +27,7 @@ public class DecodeTurntableTrackingController implements FTCRobotSubsystem {
     //*********************************************************************************************
     public enum ControlMode {
         JOYSTICK_POSITION_CONTROL_WITH_LIMELIGHT,
+        REQUESTED_ANGLE_CONTROL_WITH_LIMELIGHT,
         //JOYSTICK_POSTIION_CONTROL_ONLY,
         //JOYSTICK_VELOCITY_CONTROL,
         PINPOINT_CONTROL_WITH_LIMELIGHT_PRIOITY,
@@ -394,6 +395,7 @@ public class DecodeTurntableTrackingController implements FTCRobotSubsystem {
 
         switch (controlMode) {
             case JOYSTICK_POSITION_CONTROL_WITH_LIMELIGHT:
+            case REQUESTED_ANGLE_CONTROL_WITH_LIMELIGHT:
                 // check for turntable angle exceeding the max
                 if (aprilTagAcquired) {
                     // check if the turntable is exceeding its max angle.
@@ -413,9 +415,17 @@ public class DecodeTurntableTrackingController implements FTCRobotSubsystem {
                         turntableMotor.updateWithPosition(actualPosition);
                     }
                 } else {
-                    // april tag is not acquired. Use the joystick to control the turntable angle
-                    // Note that joystick in the center means shooter pointed straight ahead of robot
-                    double requestedTurntableAngle = getTurnTableAngleFromJoystick();
+                    double requestedTurntableAngle;
+                    if (controlMode == ControlMode.JOYSTICK_POSITION_CONTROL_WITH_LIMELIGHT) {
+                        // april tag is not acquired. Use the joystick to control the turntable angle
+                        // Note that joystick in the center means shooter pointed straight ahead of robot
+                         requestedTurntableAngle = getTurnTableAngleFromJoystick();
+                    } else {
+                        // control mode is requested angle rather than getting the angle from the joystick
+                        // someone is telling us what they angle should be. Used to send the turntable to an
+                        // angle and hope it locks.
+                        requestedTurntableAngle = this.requestedTurntableAngle;
+                    }
                     // check if the turntable exceeds its max angle. If it is already locked, then the
                     // checking method needs to know the requested angle to see if the turntable can be
                     // unlocked.
