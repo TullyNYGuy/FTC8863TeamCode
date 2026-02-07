@@ -31,8 +31,8 @@ public class DecodeFindShooterMotorPIDFForSDK extends LinearOpMode {
     double finekFAdjustment = .1;
     double currentkP = 0;
     double nextkP = 0;
-    double coursekPAdjustment = .01;
-    double finekPAdjustment = .001;
+    double coursekPAdjustment = 10;
+    double finekPAdjustment = 1;
     double actualRPM = 0;
     double nextRPM = 0;
     double currentRPM = 0;

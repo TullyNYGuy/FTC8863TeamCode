@@ -313,6 +313,7 @@ public class DecodeSorterController implements FTCRobotSubsystem {
         ARTIFACT_ARTIFACT_ARTIFACT,
         PREPARING_TO_SHOOT,
         PREPARING_TO_INTAKE,
+        REALIGN_SORTER,
         // unused or intermediate states - here for tracking sorter slot status
         EMPTY_ARTIFACT_ARTIFACT;
     }
@@ -391,8 +392,15 @@ public class DecodeSorterController implements FTCRobotSubsystem {
                         commandComplete = true;
                         currentCommand = Commands.NO_COMMAND;
                         break;
+                    case READJUST_SORTER:
+                        setupRealignSorter(currentState);
+                        sorterMotor.moveByPosition(-10);
+                        break;
                 }
 
+                break;
+            case REALIGN_SORTER:
+                updateRealignSorter();
                 break;
 
             case PREPARING_TO_SHOOT:

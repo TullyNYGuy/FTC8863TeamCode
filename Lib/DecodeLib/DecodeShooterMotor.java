@@ -42,7 +42,7 @@ public class DecodeShooterMotor implements FTCRobotSubsystem {
         PIDFCoefficients pidfCoefficients;
         this.controlMode = controlMode;
         if (controlMode == ControlMode.CUSTOM_PIDF) {
-            pidfCoefficients = new PIDFCoefficients(0, 0,0, 0);
+            pidfCoefficients = new PIDFCoefficients(70, 0,0, 15.1);
             shooterMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
         }
     }

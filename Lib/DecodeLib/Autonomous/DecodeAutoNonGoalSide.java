@@ -180,6 +180,7 @@ public class DecodeAutoNonGoalSide implements DecodeAutonomousStateMachine {
                     logComment("shooter RPM" + robot.shooterMotor.getActualRPM());
                     robot.sorterController.shootTwo();
                     currentState = AutoStates.WAIT_FOR_SHOOT_TWO_COMPLETE;
+                    timer.reset();
                 }
                 break;
             case WAIT_FOR_SHOOT_TWO_COMPLETE:
@@ -188,6 +189,15 @@ public class DecodeAutoNonGoalSide implements DecodeAutonomousStateMachine {
                     currentState = AutoStates.WAIT_FOR_SHOOTER_SPIN_AGAIN;
                     timer.reset();
                 }
+                if (timer.milliseconds()>5000) {
+                    timer.reset();
+                    robot.mecanumDrive.rightBack.setPower(-1.0);
+                    robot.mecanumDrive.rightFront.setPower(-1.0);
+                    robot.mecanumDrive.leftBack.setPower(-1.0);
+                    robot.mecanumDrive.leftFront.setPower(-1.0);
+                    currentState = AutoStates.WAIT_FOR_MOVEMENT_COMPLETE;
+                }
+
                 break;
             case WAIT_FOR_SHOOTER_SPIN_AGAIN:
                 //If shooters up to speed, shoot one

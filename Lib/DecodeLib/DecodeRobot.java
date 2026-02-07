@@ -182,6 +182,7 @@ public class DecodeRobot implements FTCRobot {
         if (capabilities.contains(Subsystem.SHOOTER_MOTOR)) {
             shooterMotor = new DecodeShooterMotor(hardwareMap, telemetry);
             subsystemMap.put(shooterMotor.getName(), shooterMotor);
+            shooterMotor.setControlMode(DecodeShooterMotor.ControlMode.CUSTOM_PIDF );
         }
 
         if (capabilities.contains(Subsystem.HOOD_SERVO)) {
