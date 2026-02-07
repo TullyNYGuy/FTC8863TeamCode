@@ -138,6 +138,7 @@ public class DecodeFindShooterMotorPIDFForSDK extends LinearOpMode {
 
             // send to the FTC Dashboard. Also makes them graphable
             dashboardTelemetry.addData("Motor RPM ", actualRPM);
+            dashboardTelemetry.addData("Motor Command", currentRPM);
             dashboardTelemetry.update();
 
             idle();
