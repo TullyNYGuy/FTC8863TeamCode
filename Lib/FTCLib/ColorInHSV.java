@@ -1,6 +1,31 @@
 package org.firstinspires.ftc.teamcode.Lib.FTCLib;
 
-
+/**
+ * This class describes a color in Hue, Saturation, and Value (HSV) parameters.
+ * More specifically, it defines a range for each parameter; ie each parameter has a lower and an upper limit.
+ * This is because changes in lighting or in which sensor is being used can result in a different value for each parameter,
+ * even though the same color object is being sensed. So we have to define a range of valid values.
+ * When defining a color, you define the range of values for each parameter. If the actual sensor reading falls within
+ * the defined range of that parameter, it is more likely that the object being looked at is actually this color. Note that
+ * we are talking about probability here. There is no definite yes the object is this color, or no this object is not this color.
+ *
+ * In addition to defining the ranges for the HSV parameters for this color, it also provides methods for comparing actual readings
+ * from a sensor to the ranges defined for this color.
+ *
+ * If the sensed value for all 3 HSV parameters falls within the defined range for each parameter it is highly likely that the
+ * color of the object being looked at is this color.
+ *
+ * If none of the sensed HSV values fall within the defined ranges, it is not likely that the color of the object being looked
+ * at is this color.
+ *
+ * The above two situations are the easy ones.
+ *
+ * Practically, due to lighting and errors, all 3 parameters may not fall within the ranges defined for this color. Perhaps only H
+ * S fall within the ranges, for example.
+ *
+ * This class provides a method to return how likely the color of the object being looked at is actually this color. You will have to
+ * decide whether or not to actually say that the object being looked at is this color.
+ */
 public class ColorInHSV {
 
     //*********************************************************************************************

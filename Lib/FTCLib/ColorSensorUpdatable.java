@@ -15,6 +15,14 @@ import org.firstinspires.ftc.teamcode.Lib.FTCLib.ColorDetectorHSV;
 
 import java.util.Arrays;
 
+/**
+ * This class defines a distance/color sensor (such as the rev color sensor) that you can ask to tell you:
+ *     What is the distance from the sensor to the closest object?
+ *     What is the color of that object?
+ * You can tell the sensor to update it values. Then you can ask what distance or color it sees.
+ *
+ * You can also turn the sensor on or off as well as control its built in LED light.
+ */
 public class ColorSensorUpdatable {
 
     //*********************************************************************************************

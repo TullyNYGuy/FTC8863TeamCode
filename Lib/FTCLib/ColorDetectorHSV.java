@@ -1,6 +1,14 @@
 package org.firstinspires.ftc.teamcode.Lib.FTCLib;
 
 
+/**
+ * This class allows you to setup a color dectector. You decide which colors you are going to look for.
+ * You may only look for 2 colors, say red and blue, or you may look for many colors. You provide
+ * ColorInHSV objects that describe each color and the valid ranges for H, S and V for that color.
+ *
+ * Once you have setup your colors, there are methods that allow you to input H, S and or V values that
+ * have been read from a sensor. The methods then can tell you the most likely color for those values.
+ */
 public class ColorDetectorHSV {
 
     //*********************************************************************************************

@@ -48,23 +48,8 @@ public class DecodeColorSensorA {
 
     public DecodeColorSensorA(HardwareMap hardwareMap, Telemetry telemetry, String name) {
         // customize the colors the sensor sees
-        // define the colors the intake is looking for
         // f here means float instead of double type. HSV are float type.
-        // for high slope intake lid
-//        red = new ColorInHSV(Color.RED,
-//                0, 60,
-//                0.2f, 0.4f,
-//                0.07f, 0.09f);
-//        yellow = new ColorInHSV(Color.YELLOW,
-//                60, 120,
-//                0.5f, 0.65f,
-//                .13f, .16f);
-//
-//        blue = new ColorInHSV(Color.BLUE,
-//                180, 240,
-//                0.54f, 0.66f,
-//                0.08f, 0.2f);
-        // for low slope intake lid
+
         red = new ColorInHSV(Color.RED,
                 0, 60,
                 0.6f, 0.8f,
@@ -86,8 +71,9 @@ public class DecodeColorSensorA {
                 230, 250,
                 0.45f, 0.52f,
                 0.043f, 0.173f);
-        //possibleColors = new ColorInHSV[]{red, yellow, blue};
-        possibleColors = new ColorInHSV[]{green, purple};
+
+        // define the colors the sensor is looking for. It does not have to look for all of the above colors even though they are defined.
+        possibleColors = new ColorInHSV[]{yellow};
 
         // access the color sensor through the sensor methods: decodeColorSensorA.sensor.whatever
         sensor = new ColorSensorUpdatable(hardwareMap, telemetry, name, possibleColors);

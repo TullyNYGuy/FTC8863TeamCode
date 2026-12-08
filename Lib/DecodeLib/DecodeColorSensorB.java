@@ -48,8 +48,8 @@ public class DecodeColorSensorB {
 
     public DecodeColorSensorB(HardwareMap hardwareMap, Telemetry telemetry, String name) {
         // customize the colors the sensor sees
-        // define the colors the intake is looking for
         // f here means float instead of double type. HSV are float type.
+
         red = new ColorInHSV(Color.RED,
                 120, 160,
                 0.1f, 0.4f,
@@ -71,10 +71,11 @@ public class DecodeColorSensorB {
                 210, 260,
                 0.55f, 0.65f,
                 0.47f, 0.220f);
-        possibleColors = new ColorInHSV[]{green, purple};
-        //possibleColors = new ColorInHSV[]{red, yellow, blue};
 
-        // access the color sensor through the sensor methods: decodeColorSensorB.sensor.whatever
+        // define the colors the sensor is looking for
+        possibleColors = new ColorInHSV[]{green, purple};
+
+        // define the colors the sensor is looking for. It does not have to look for all of the above colors even though they are defined.
         sensor = new ColorSensorUpdatable(hardwareMap, telemetry, name, possibleColors);
     }
 

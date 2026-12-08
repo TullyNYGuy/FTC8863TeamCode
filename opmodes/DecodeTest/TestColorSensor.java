@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.Lib.DecodeLib.DecodeIntakeMotor;
 //@Disabled
 public class TestColorSensor extends LinearOpMode {
 
-    // Put your variable declarations her
+    // Put your variable declarations here
     DecodeColorSensorA colorSensorA;
     DecodeColorSensorB colorSensorB;
 
