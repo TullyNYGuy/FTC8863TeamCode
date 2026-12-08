@@ -58,13 +58,13 @@ public class TestBallShooter extends LinearOpMode {
         Debouncer debouncedDpadLeft = new Debouncer();
 
         // Put your initializations here
-        mecanumDrive = new DecodePinpointDrive(hardwareMap, new Pose2d(0, 0, 0));
+        //mecanumDrive = new DecodePinpointDrive(hardwareMap, new Pose2d(0, 0, 0));
         ballShooter = new DecodeBallShooter(hardwareMap, telemetry, mecanumDrive);
         ballShooter.init(null);
         ballShooter.setControlMode(DecodeBallShooter.ShooterControlMode.MANUAL);
-        sorterMotor = new DecodeSorterMotor(hardwareMap, telemetry);
-        intakeMotor = new DecodeIntakeMotor(hardwareMap, telemetry);
-        rampServo = new DecodeRampServo(hardwareMap, telemetry);
+        //sorterMotor = new DecodeSorterMotor(hardwareMap, telemetry);
+        //intakeMotor = new DecodeIntakeMotor(hardwareMap, telemetry);
+        //rampServo = new DecodeRampServo(hardwareMap, telemetry);
 
 
         controller = new PIDFController(new PIDCoefficients(0,0,.00),.000185,0,0);
@@ -76,9 +76,9 @@ public class TestBallShooter extends LinearOpMode {
         telemetry.addData(">", "Press Start to run");
         telemetry.update();
         waitForStart();
-        sorterMotor.setRPM(140);
-        intakeMotor.setRPM(500);
-        rampServo.upPosition();
+        //sorterMotor.setRPM(140);
+        //intakeMotor.setRPM(500);
+        //rampServo.upPosition();
         // Put your calls here - they will not run in a loop
 
         while (opModeIsActive()) {
