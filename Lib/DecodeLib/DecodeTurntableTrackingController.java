@@ -149,10 +149,13 @@ public class DecodeTurntableTrackingController implements FTCRobotSubsystem {
     Pose2D robotPose;
 
     double robotBearingToTarget;
-    double robotRangeToTarget;
-
-    public double getRobotRangeToTarget() {
-        return robotRangeToTarget;
+    double robotIntakeRangeToTarget;
+    double robotShooterRangeToTarget;
+    public double getRobotIntakeRangeToTarget() {
+        return robotIntakeRangeToTarget;
+    }
+    public double getRobotShooterRangeToTarget() {
+        return robotShooterRangeToTarget;
     }
     private double turntableAngle = 0;
     private double robotHeadingVelocity = 0;
@@ -357,7 +360,8 @@ public class DecodeTurntableTrackingController implements FTCRobotSubsystem {
         robotPose = pinpointDrive.pinpoint.getPosition();
         // calculate the bearing of the robot (from the intake point of view) to the goal
         robotBearingToTarget = goal.getBearingToTarget(robotPose, AngleUnit.DEGREES);
-        //robotRangeToTarget = goal.getRangeToTarget(robotPose, DistanceUnit.INCH);
+        robotIntakeRangeToTarget = goal.getIntakeRangeToTarget(robotPose, DistanceUnit.INCH);
+        robotShooterRangeToTarget = goal.getShooterRangeToTarget(robotPose, DistanceUnit.INCH);
         // calculate the shooter bearing to the goal
         shooterAngleToTarget = ShooterAngleCalculator.getShooterAngleToTarget(robotBearingToTarget, AngleUnit.DEGREES);
 

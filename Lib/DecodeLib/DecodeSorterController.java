@@ -199,14 +199,14 @@ public class DecodeSorterController implements FTCRobotSubsystem {
     //          Public commands
     //*********************************************************************************************
     public void shootOne() {
-        // do not honor a new command unless the previous one is complete
-        if (commandComplete && (
+        // only honor a shoot command when there is an artifact in the sorter
+        if (
                 // allow a shoot command even when the sorter does not have 3 artifacts in it
                 currentState == SorterState.ARTIFACT_EMPTY_EMPTY ||
                 currentState == SorterState.EMPTY_ARTIFACT_EMPTY ||
                 currentState == SorterState.ARTIFACT_ARTIFACT_EMPTY ||
                 currentState == SorterState.ARTIFACT_ARTIFACT_ARTIFACT ||
-                currentState == SorterState.EMPTY_ARTIFACT_ARTIFACT)) {
+                currentState == SorterState.EMPTY_ARTIFACT_ARTIFACT) {
             currentCommand = Commands.SHOOT_ONE;
             logCommand();
             commandComplete = false;
@@ -216,14 +216,14 @@ public class DecodeSorterController implements FTCRobotSubsystem {
     }
 
     public void shootTwo() {
-        // do not honor a new command unless the previous one is complete
-        if (commandComplete && (
+        // only honor a shoot command when there is an artifact in the sorter
+        if (
                 // allow a shoot command even when the sorter does not have 3 artifacts in it
                 currentState == SorterState.ARTIFACT_EMPTY_EMPTY ||
                 currentState == SorterState.EMPTY_ARTIFACT_EMPTY ||
                 currentState == SorterState.EMPTY_ARTIFACT_ARTIFACT ||
                 currentState == SorterState.ARTIFACT_ARTIFACT_EMPTY ||
-                currentState == SorterState.ARTIFACT_ARTIFACT_ARTIFACT)) {
+                currentState == SorterState.ARTIFACT_ARTIFACT_ARTIFACT) {
             currentCommand = Commands.SHOOT_TWO;
             logCommand();
             commandComplete = false;
@@ -233,14 +233,14 @@ public class DecodeSorterController implements FTCRobotSubsystem {
     }
 
     public void shootThree() {
-        // do not honor a new command unless the previous one is complete
-        if (commandComplete && (
+        // only honor a shoot command when there is an artifact in the sorter
+        if (
                 // allow a shoot command even when the sorter does not have 3 artifacts in it
                 currentState == SorterState.ARTIFACT_EMPTY_EMPTY ||
                 currentState == SorterState.EMPTY_ARTIFACT_EMPTY ||
                 currentState == SorterState.EMPTY_ARTIFACT_ARTIFACT ||
                 currentState == SorterState.ARTIFACT_ARTIFACT_EMPTY ||
-                currentState == SorterState.ARTIFACT_ARTIFACT_ARTIFACT)) {
+                currentState == SorterState.ARTIFACT_ARTIFACT_ARTIFACT) {
             currentCommand = Commands.SHOOT_THREE;
             logCommand();
             commandComplete = false;

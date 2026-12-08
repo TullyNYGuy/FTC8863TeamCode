@@ -105,7 +105,7 @@ public class DecodeTeleop extends LinearOpMode {
         // default the starting pose of the robot if there is no previously saved pose - like from auto
         startPose = DecodeStoreBetweenMatches.startingPose;
         if (startPose == null) {
-            startPose = new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 0);
+            startPose = new Pose2D(DistanceUnit.INCH, 70.5, -32.5, AngleUnit.DEGREES, 0);
         }
         robot.mecanumDrive.pinpoint.setPosition(startPose);
 
@@ -226,7 +226,8 @@ public class DecodeTeleop extends LinearOpMode {
             telemetry.addData("Robot Pose Heading: ", robot.mecanumDrive.pinpoint.getPosition().getHeading(AngleUnit.DEGREES));
             telemetry.addData("", "");
             telemetry.addData(">", "Press Stop to end.");
-            telemetry.addData("Robot Range To Target: ", robot.turntableTrackingController.getRobotRangeToTarget());
+            telemetry.addData("Robot Intake Range To Target: ", robot.turntableTrackingController.getRobotIntakeRangeToTarget());
+            telemetry.addData("Robot Shooter Range To Target: ", robot.turntableTrackingController.getRobotShooterRangeToTarget());
             telemetry.update();
 
             dashboardTelemetry.addData("Requested Angle ", robot.turntableTrackingController.getShooterAngleToTarget());

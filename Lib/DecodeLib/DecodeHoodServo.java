@@ -44,10 +44,10 @@ public class DecodeHoodServo implements FTCRobotSubsystem {
 
     private boolean initComplete = false;
 
-    private double initPosition = 0.06;
-    private double shortPosition = 0.06;
-    private double mediumPosition = 0.22;
-    private double longPosition = 0.35;
+    private double initPosition = 0.00;
+    private double shortPosition = 0.1;
+    private double mediumPosition = 0.15;
+    private double longPosition = 0.2;
 
     //New index position (hood down)  = .06
     //Max position (hood up)  = .35

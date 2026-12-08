@@ -160,12 +160,12 @@ public class DecodeRobot implements FTCRobot {
             subsystemMap.put(imu.getName(), imu);
         }
 
-        if (capabilities.contains(Subsystem.MECANUM_DRIVE)) {
-            Pose2d beginPose = new Pose2d(0, 0, 0);
-            mecanumDrive = new DecodePinpointDrive(hardwareMap, new Pose2d(0, 0, 0));
-            //mecanumDrive = new DecodePinpointDrive(hardwareMap, beginPose);
-            subsystemMap.put(mecanumDrive.getName(), mecanumDrive);
-        }
+//        if (capabilities.contains(Subsystem.MECANUM_DRIVE)) {
+//            Pose2d beginPose = new Pose2d(0, 0, 0);
+//            mecanumDrive = new DecodePinpointDrive(hardwareMap, new Pose2d(0, 0, 0));
+//            //mecanumDrive = new DecodePinpointDrive(hardwareMap, beginPose);
+//            subsystemMap.put(mecanumDrive.getName(), mecanumDrive);
+//        }
 
         if (capabilities.contains(Subsystem.TURNTABLE_MOTOR)) {
             turntableMotor = new DecodeTurntableMotor(hardwareMap, telemetry);

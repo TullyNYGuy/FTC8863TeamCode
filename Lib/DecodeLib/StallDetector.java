@@ -2,9 +2,11 @@ package org.firstinspires.ftc.teamcode.Lib.DecodeLib;
 
 
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogOnChange;
+import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogging;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.DcMotor8863;
 
-public class StallDetector {
+public class  StallDetector {
 
     //*********************************************************************************************
     //          ENUMERATED TYPES
@@ -61,9 +63,42 @@ public class StallDetector {
         return enabled;
     }
 
-    public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
+    public void enable() {
+        enabled = true;
     }
+
+    public void disable() {
+        enabled = false;
+    }
+
+    private final String SUB_SYSTEM_NAME = "stall detector";
+
+    /**
+     * Property that holds a log file
+     */
+    private DataLogging logFile;
+
+    public void setDataLog(DataLogging logFile) {
+        logCurrentOnChange = new DataLogOnChange(logFile);
+        logVelocityOnChange = new DataLogOnChange(logFile);
+        this.logFile = logFile;
+    }
+
+    /**
+     * Property that holds whether data is being logged into the log file.
+     */
+    private boolean loggingOn = false;
+    
+    public void enableDataLogging() {
+        this.loggingOn = true;
+    }
+    
+    public void disableDataLogging() {
+        this.loggingOn = false;
+    }
+
+    private DataLogOnChange logCurrentOnChange;
+    private DataLogOnChange logVelocityOnChange;
 //*********************************************************************************************
     //          Constructors
     //
@@ -83,6 +118,21 @@ public class StallDetector {
     //
     // methods that aid or support the major functions in the class
     //*********************************************************************************************
+    private void logCurrent(double current) {
+        if (loggingOn && logFile != null) {
+            logCurrentOnChange.log(getName() + " current " + Double.toString(current));
+        }
+    }
+
+    private void logVelocity(double velocity) {
+        if (loggingOn && logFile != null) {
+            logVelocityOnChange.log(getName() + " velocity " + Double.toString(velocity));
+        }
+    }
+
+    public String getName() {
+        return SUB_SYSTEM_NAME;
+    }
 
     //*********************************************************************************************
     //          MAJOR METHODS
@@ -92,6 +142,7 @@ public class StallDetector {
 
     public boolean isStalled(){
         double actualCurrent = motor8863.getCurrent(CurrentUnit.AMPS);
+        logCurrent(actualCurrent);
 
         double actualVelocity = motor8863.getCurrentRPM();
         if (actualCurrent > currentLimit && actualVelocity < velocityThreshold && enabled){

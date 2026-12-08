@@ -42,7 +42,7 @@ public class DecodeShooterMotor implements FTCRobotSubsystem {
         PIDFCoefficients pidfCoefficients;
         this.controlMode = controlMode;
         if (controlMode == ControlMode.CUSTOM_PIDF) {
-            pidfCoefficients = new PIDFCoefficients(70, 0,0, 15.1);
+            pidfCoefficients = new PIDFCoefficients(120, 0,0, 15);
             shooterMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
         }
     }
@@ -183,6 +183,8 @@ public class DecodeShooterMotor implements FTCRobotSubsystem {
     public void runAtRPMForLongShot() {
         logCommand("run for long shot");
         setRPM(4760);
+
+
     }
     public void runAtRPMForMediumShot() {
         logCommand("run for Medium shot");
@@ -201,6 +203,9 @@ public class DecodeShooterMotor implements FTCRobotSubsystem {
         }
     }
 
+    public double getCurrent(CurrentUnit currentUnit){
+        return shooterMotor.getCurrent(currentUnit);
+    }
     public void off(){
         setRPM(0);
     }

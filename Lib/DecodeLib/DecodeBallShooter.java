@@ -53,24 +53,24 @@ public class DecodeBallShooter implements FTCRobotSubsystem {
     private final String SHOOTER_MOTOR_NAME = DecodeRobot.HardwareName.SHOOTER_MOTOR.hwName;
     private DecodeHoodServo hoodServo;
 
-    private int requestedRPM = 0;
-
     //*********************************************************************************************
     //          PROPERTIES AND GETTER and SETTER Methods
     //
     // allow access to private data fields for example setMotorPower,
     // getPositionInTermsOfAttachment
     //*********************************************************************************************
-    private int RPM;
+    private int requestedRPM = 0;
 
-    public int getRPM() {
-        return RPM;
+    public int getRequestedRPM() {
+        return requestedRPM;
     }
 
-    public void setRPM(int aRPM) {
-        this.RPM = aRPM;
-        shooterMotor.setRPM(this.RPM);
+    public void setRequestedRPM(int aRequestedRPM) {
+        this.requestedRPM = aRequestedRPM;
+        shooterMotor.setRPM(this.requestedRPM);
     }
+
+
 
     double robotRangeToTarget;
 
@@ -144,7 +144,7 @@ public class DecodeBallShooter implements FTCRobotSubsystem {
     private void calculateRPMAndHoodServoPosition() {
         // set the rpm of the shooter motor and the servo hood position based on the distance to the goal,
         // as measured from the intake of the robot
-        robotRangeToTarget = goal.getRangeToTarget(robotPose, DistanceUnit.INCH);
+        robotRangeToTarget = goal.getShooterRangeToTarget(robotPose, DistanceUnit.INCH);
         if (robotRangeToTarget >= 128) {
             hoodPosition = HoodPositions.LONG;
             requestedRPM = 5100;
@@ -222,11 +222,37 @@ public class DecodeBallShooter implements FTCRobotSubsystem {
         }
     }
 
+    public void courseRPMIncrease() {
+        requestedRPM = requestedRPM + 500;
+        setRequestedRPM(requestedRPM);
+    }
+    public void fineRPMIncrease() {
+        requestedRPM = requestedRPM + 100;
+        setRequestedRPM(requestedRPM);
+    }
+    public void courseRPMDecrease() {
+        requestedRPM = requestedRPM - 500;
+        setRequestedRPM(requestedRPM);
+    }
+    public void fineRPMDecrease() {
+        requestedRPM = requestedRPM - 100;
+        setRequestedRPM(requestedRPM);
+    }
+
+    public void calculatedShot() {
+        calculateRPMAndHoodServoPosition();
+        setHoodPosition(hoodPosition);
+        shooterMotor.setRPM(requestedRPM);
+    }
+
+    public void setRPM(int rpm) {
+
+    }
     /**
      * Set the rpm to 0, but does not change the hood position
      */
     public void off() {
-        setRPM(0);
+        setRequestedRPM(0);
     }
 
     public void setHoodPosition(HoodPositions hoodPosition) {
@@ -285,7 +311,7 @@ public class DecodeBallShooter implements FTCRobotSubsystem {
             case AUTOMATIC:
                 calculateRPMAndHoodServoPosition();
                 setHoodPosition(hoodPosition);
-                setRPM(requestedRPM);
+                //setRPM(requestedRPM);
                 break;
         }
         // The hood servo updates when isPositionReached() is called

@@ -50,7 +50,7 @@ public class DecodeAutonomous extends LinearOpMode {
     public void runOpMode() {
         MatchPhase.setMatchPhase(MatchPhase.AUTONOMOUS);
         if (startPose == null) {
-            startPose = new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 0);
+            startPose = new Pose2D(DistanceUnit.INCH, 70.5, -32.5, AngleUnit.DEGREES, 0);
         } else {
             startPose = DecodeStoreBetweenMatches.startingPose;
         }
@@ -165,6 +165,7 @@ public class DecodeAutonomous extends LinearOpMode {
         // Stop has been hit or auto is complete, shutdown everything. Note that some of the subsystem shutdowns may
         // write to the datalog so we can't close it just yet.
         DecodeStoreBetweenMatches.sorterState = robot.sorterController.getCurrentState();
+        DecodeStoreBetweenMatches.startingPose = robot.mecanumDrive.pinpoint.getPosition();
         robot.shutdown();
         dataLog.closeDataLog();
         telemetry.addData(">", "Done");

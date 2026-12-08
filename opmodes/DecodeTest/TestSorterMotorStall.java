@@ -41,7 +41,7 @@ public class TestSorterMotorStall extends LinearOpMode {
         sorterMotor = new DecodeSorterMotor(hardwareMap, telemetry);
         sorterMotor.init(null);
         stallDetector = new StallDetector(sorterMotor, .1, 1, CurrentUnit.AMPS);
-        stallDetector.setEnabled(true);
+        stallDetector.enable();
 
         // Wait for the start button
         telemetry.addData(">", "Press Start to run");

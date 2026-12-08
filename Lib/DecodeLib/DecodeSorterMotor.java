@@ -47,6 +47,7 @@ public class DecodeSorterMotor implements FTCRobotSubsystem {
     public double getLastRequestedPosition() {
         return lastRequestedPosition;
     }
+    private StallDetector stallDetector;
 
     //*********************************************************************************************
     //          PROPERTIES AND GETTER and SETTER Methods
@@ -113,6 +114,7 @@ public class DecodeSorterMotor implements FTCRobotSubsystem {
         logCommandOnchange = new DataLogOnChange(logFile);
         logCommentOnChange = new DataLogOnChange(logFile);
         this.logFile = logFile;
+        stallDetector.setDataLog(logFile);
     }
 
     /**
@@ -123,11 +125,13 @@ public class DecodeSorterMotor implements FTCRobotSubsystem {
     @Override
     public void enableDataLogging() {
         this.loggingOn = true;
+        stallDetector.enableDataLogging();
     }
 
     @Override
     public void disableDataLogging() {
         this.loggingOn = false;
+        stallDetector.disableDataLogging();
     }
     //*********************************************************************************************
     //          Constructors
@@ -148,6 +152,8 @@ public class DecodeSorterMotor implements FTCRobotSubsystem {
 
         setDirection(Direction.FORWARD);
         this.telemetry = telemetry;
+    stallDetector = new StallDetector(this, 5, 2, CurrentUnit.AMPS);
+    stallDetector.enable();
     }
     //*********************************************************************************************
     //          Helper Methods
@@ -257,9 +263,31 @@ public class DecodeSorterMotor implements FTCRobotSubsystem {
         lastRequestedPosition = 0;
         sorterMotor.resetEncoder();
     }
+    private enum SorterMotorStates {
+        NORMAL,
+        STALLED,
+        WAIT_FOR_BACKWARDS_MOVEMENT;
+    }
+    private SorterMotorStates currentState=SorterMotorStates.NORMAL;
     @Override
     public void update() {
         sorterMotor.update();
+        switch (currentState) {
+            case NORMAL:
+                if (stallDetector.isStalled()) {
+                    moveToPosition(lastRequestedPosition-30);
+                    currentState = SorterMotorStates.WAIT_FOR_BACKWARDS_MOVEMENT;
+                }
+                break;
+            case STALLED:
+                break;
+            case WAIT_FOR_BACKWARDS_MOVEMENT:
+                if (isMovementComplete()) {
+                    moveToPosition(lastRequestedPosition);
+                    currentState = SorterMotorStates.NORMAL;
+                }
+                break;
+        }
     }
 
     @Override

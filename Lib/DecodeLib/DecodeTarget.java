@@ -49,11 +49,16 @@ public class DecodeTarget {
         return unit.fromUnit(AngleUnit.RADIANS, bearingInRobotCoordinates);
     }
 
-    public double getRangeToTarget(Pose2D robotPose, DistanceUnit unit) {
+    public double getIntakeRangeToTarget(Pose2D robotPose, DistanceUnit unit) {
         double range = Math.sqrt(Math.pow(targetPose.getX(DistanceUnit.MM) - robotPose.getX(DistanceUnit.MM), 2) +
                 Math.pow(targetPose.getY(DistanceUnit.MM) - robotPose.getY(DistanceUnit.MM), 2));
         return unit.fromUnit(DistanceUnit.MM, range);
     }
-
-
+    public double getShooterRangeToTarget(Pose2D robotPose, DistanceUnit unit) {
+        double range = Math.sqrt(Math.pow(targetPose.getX(DistanceUnit.INCH) - (robotPose.getX(DistanceUnit.INCH) - 11 *
+                Math.cos(robotPose.getHeading(AngleUnit.RADIANS))), 2) +
+                Math.pow(targetPose.getY(DistanceUnit.INCH) - (robotPose.getY(DistanceUnit.INCH) - 11 *
+                        Math.sin(robotPose.getHeading(AngleUnit.RADIANS))), 2));
+        return unit.fromUnit(DistanceUnit.INCH, range);
+    }
 }

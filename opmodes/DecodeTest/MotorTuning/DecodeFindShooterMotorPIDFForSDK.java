@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.Lib.DecodeLib.DecodeShooterMotor;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.PIDCoefficients;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.PIDFController;
@@ -139,6 +140,7 @@ public class DecodeFindShooterMotorPIDFForSDK extends LinearOpMode {
             // send to the FTC Dashboard. Also makes them graphable
             dashboardTelemetry.addData("Motor RPM ", actualRPM);
             dashboardTelemetry.addData("Motor Command", currentRPM);
+            dashboardTelemetry.addData("Motor Current", shooterMotor.getCurrent(CurrentUnit.AMPS));
             dashboardTelemetry.update();
 
             idle();
