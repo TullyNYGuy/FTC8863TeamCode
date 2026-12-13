@@ -5,9 +5,6 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Lib.DecodeLib.DecodeColorSensorA;
-import org.firstinspires.ftc.teamcode.Lib.DecodeLib.DecodeColorSensorB;
-import org.firstinspires.ftc.teamcode.Lib.DecodeLib.DecodeIntakeMotor;
-import org.firstinspires.ftc.teamcode.Lib.FTCLib.GobildaRGBIndicator;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.Switch;
 
 /**
@@ -15,7 +12,7 @@ import org.firstinspires.ftc.teamcode.Lib.FTCLib.Switch;
  */
 @TeleOp(name = "BioBuzz Test Color Sensor", group = "Test")
 //@Disabled
-public class TestColorSensor extends LinearOpMode {
+public class BioBuzzTestColorSensor extends LinearOpMode {
 
     // Put your variable declarations here
     DecodeColorSensorA colorSensorA;
