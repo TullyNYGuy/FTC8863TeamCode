@@ -52,6 +52,8 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
     private BioBuzzPollenShooterMotor shooterMotor;
     private final String SHOOTER_MOTOR_NAME = BioBuzzRobot.HardwareName.POLLEN_SHOOTER_MOTOR.hwName;
     private BioBuzzPollenHoodServo hoodServo;
+    private BioBuzzPollenShooterServo shooterServo;
+    private BioBuzzTransfer transfer;
 
     //*********************************************************************************************
     //          PROPERTIES AND GETTER and SETTER Methods
@@ -96,6 +98,7 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
         // setup logging for the objects that make up this subsystem
         hoodServo.setDataLog(logFile);
         shooterMotor.setDataLog(logFile);
+        shooterServo.setDataLog(logFile);
     }
 
     /**
@@ -108,6 +111,7 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
         this.loggingOn = true;
         hoodServo.enableDataLogging();
         shooterMotor.enableDataLogging();
+        shooterServo.enableDataLogging();
     }
 
     @Override
@@ -115,6 +119,7 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
         this.loggingOn = false;
         hoodServo.disableDataLogging();
         shooterMotor.disableDataLogging();
+        shooterServo.disableDataLogging();
     }
 
     private final String SUB_SYSTEM_NAME = BioBuzzRobot.HardwareName.POLLEN_SHOOTER.hwName;
@@ -129,10 +134,12 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
      * @param hardwareMap      Hardware map from the FTC robot
      * @param telemetry        The telemetry from the FTC robot
      */
-    public BioBuzzPollenShooter(HardwareMap hardwareMap, Telemetry telemetry)
+    public BioBuzzPollenShooter(HardwareMap hardwareMap, Telemetry telemetry, BioBuzzTransfer transfer)
     {
         shooterMotor = new BioBuzzPollenShooterMotor(hardwareMap, telemetry);
         hoodServo = new BioBuzzPollenHoodServo(hardwareMap, telemetry);
+        shooterServo = new BioBuzzPollenShooterServo(hardwareMap, telemetry);
+        this.transfer = transfer;
 //        this.pinpointDrive = pinpointDrive;
     }
     //*********************************************************************************************
@@ -220,6 +227,12 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
             shooterMotor.runAtRPMForShortShot();
             setHoodPosition(HoodPositions.SHORT);
         }
+    }
+
+    public void startShooting() {
+        shooterServo.unblockPosition();
+        if(transfer != null)
+            transfer.clearBalls();
     }
 
     public void courseRPMIncrease() {

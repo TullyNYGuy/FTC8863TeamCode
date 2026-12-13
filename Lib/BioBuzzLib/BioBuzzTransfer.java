@@ -26,7 +26,7 @@ public class BioBuzzTransfer implements FTCRobotSubsystem {
         colorSensor = new BioBuzzColorSensorController(hardware,telemetry);
         ballCount = initialBallCount; ballInProgress = false;
         clearingTime = new ElapsedTime();
-        this.intakeMotor =intakeMotor;
+        this.intakeMotor = intakeMotor;
     }
     public void intake() {
         motor.transfer();
@@ -40,6 +40,7 @@ public class BioBuzzTransfer implements FTCRobotSubsystem {
     public void clearBalls() {
         clearingInProgress = true;
         clearingTime.reset();
+        intake();
     }
     public int getBallCount() {
         return ballCount;

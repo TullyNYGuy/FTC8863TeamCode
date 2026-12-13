@@ -100,7 +100,7 @@ public class BioBuzzPollenShooterServo implements FTCRobotSubsystem {
         logCommand("Block position");
     }
 
-    public void setUnblockPosition() {
+    public void unblockPosition() {
         shooterServo.setPosition("unblockPosition");
         logCommand("Unblock Position");
     }
