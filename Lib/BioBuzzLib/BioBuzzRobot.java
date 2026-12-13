@@ -187,10 +187,6 @@ public class BioBuzzRobot implements FTCRobot {
 //        }
 
 
-        if (capabilities.contains(Subsystem.POLLEN_SHOOTER)) {
-            pollenShooter = new BioBuzzPollenShooter(hardwareMap, telemetry);
-            subsystemMap.put(pollenShooter.getName(), pollenShooter);
-        }
 
 
 //        if (capabilities.contains(Subsystem.SHOOTER_MOTOR)) {
@@ -219,6 +215,10 @@ public class BioBuzzRobot implements FTCRobot {
         if (capabilities.contains(Subsystem.TRANSFER)) {
             transfer = new BioBuzzTransfer(hardwareMap, telemetry,PRELOAD_BALL_COUNT,intakeMotor);
             subsystemMap.put(transfer.getName(), transfer);
+        }
+        if (capabilities.contains(Subsystem.POLLEN_SHOOTER)) {
+            pollenShooter = new BioBuzzPollenShooter(hardwareMap, telemetry, transfer);
+            subsystemMap.put(pollenShooter.getName(), pollenShooter);
         }
 //        if (capabilities.contains(Subsystem.COLOR_SENSOR_CONTROLLER)) {
 //            colorSensorController = new BioBuzzColorSensorController(hardwareMap, telemetry);

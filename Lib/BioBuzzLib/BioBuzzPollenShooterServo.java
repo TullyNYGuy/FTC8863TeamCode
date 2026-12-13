@@ -162,7 +162,7 @@ public class BioBuzzPollenShooterServo implements FTCRobotSubsystem {
      */
     @Override
     public boolean init(Configuration config) {
-        initPosition();
+        blockPosition();
         return true;
     }
 
