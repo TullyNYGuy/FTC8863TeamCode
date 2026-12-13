@@ -160,7 +160,7 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
     }
 
     private boolean isPollenPresentInLeftSensor() {
-        if (intakeColorSensorLeft.sensor.getDistance(DistanceUnit.CM) < 5) {
+        if (intakeColorSensorLeft.sensor.getDistance(DistanceUnit.CM) < 2.8) {
             logCommentLeftSensor("Pollen present for left sensor");
             return true;
         } else {
@@ -170,7 +170,7 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
     }
 
     private boolean isPollenPresentInRightSensor() {
-        if (intakeColorSensorRight.sensor.getDistance(DistanceUnit.CM) < 7) {
+        if (intakeColorSensorRight.sensor.getDistance(DistanceUnit.CM) < 2.8) {
             logCommentRightSensor("Pollen present for right sensor");
             return true;
         } else {

@@ -45,6 +45,9 @@ public class BioBuzzRobot implements FTCRobot {
         MECANUM_DRIVE("mecanumDrive"),
         //LIMELIGHT("limelight"),
         POLLEN_HOOD_SERVO("pollenHoodServo"),
+        POLLEN_TURRET_SERVO_A("pollenTurretServoA"),
+        POLLEN_TURRET_SERVO_B("polle" +
+                "nTurretServoB"),
         POLLEN_SHOOTER_SERVO("pollenShooterServo"),
        // RAMP_SERVO("rampServo"),
         POLLEN_SHOOTER("pollenShooter"),
@@ -70,8 +73,8 @@ public class BioBuzzRobot implements FTCRobot {
     // to remove a subsystem, comment it out below. Then comment out the creation of the object (new statement)
     // down a little ways
     public enum Subsystem {
-       // IMU,
-       // MECANUM_DRIVE,
+      //  IMU,
+        MECANUM_DRIVE,
        // TURNTABLE_MOTOR,
         POLLEN_SHOOTER, // BALL SHOOTER IS MADE UP OF:
         //SHOOTER_MOTOR,
@@ -176,10 +179,10 @@ public class BioBuzzRobot implements FTCRobot {
 //            subsystemMap.put(imu.getName(), imu);
 //        }
 
-//        if (capabilities.contains(Subsystem.MECANUM_DRIVE)) {
-//            mecanumDrive = new BioBuzzMecanumDrive(hardwareMap,telemetry);
-//            subsystemMap.put(mecanumDrive.getName(),mecanumDrive);
-//        }
+        if (capabilities.contains(Subsystem.MECANUM_DRIVE)) {
+            mecanumDrive = new BioBuzzMecanumDrive(hardwareMap,telemetry);
+            subsystemMap.put(mecanumDrive.getName(),mecanumDrive);
+        }
 
 //        if (capabilities.contains(Subsystem.TURNTABLE_MOTOR)) {
 //            turntableMotor = new BioBuzzTurntableMotor(hardwareMap, telemetry);

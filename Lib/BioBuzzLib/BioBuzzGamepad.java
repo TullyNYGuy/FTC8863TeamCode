@@ -372,6 +372,7 @@ public class BioBuzzGamepad {
         if (gamepad2RightBumper.buttonPress(gamepad2.right_bumper)) {
             // this was a new button press, not a button held down for a while
             // put the command to be executed here
+            robot.transfer.stopTransfer();
         }
 
         if (gamepad2LeftBumper.buttonPress(gamepad2.left_bumper)) {

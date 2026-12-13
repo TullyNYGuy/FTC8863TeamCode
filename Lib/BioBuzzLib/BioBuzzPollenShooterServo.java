@@ -44,8 +44,8 @@ public class BioBuzzPollenShooterServo implements FTCRobotSubsystem {
     private boolean initComplete = false;
 
 
-    private double blockPosition = 0.00;
-    private double unblockPosition = 0.50;
+    private double blockPosition = 0.33;
+    private double unblockPosition = 0.12;
 
     //New index position (hood down)  = .06
     //Max position (hood up)  = .35

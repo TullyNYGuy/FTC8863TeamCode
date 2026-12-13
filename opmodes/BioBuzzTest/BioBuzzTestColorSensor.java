@@ -4,7 +4,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import org.firstinspires.ftc.teamcode.Lib.DecodeLib.DecodeColorSensorA;
+import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.ColorSensorA;
+import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.ColorSensorB;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.Switch;
 
 /**
@@ -15,10 +16,10 @@ import org.firstinspires.ftc.teamcode.Lib.FTCLib.Switch;
 public class BioBuzzTestColorSensor extends LinearOpMode {
 
     // Put your variable declarations here
-    DecodeColorSensorA colorSensorA;
-
+    ColorSensorA colorSensorRight;
+    ColorSensorB colorSensorLeft;
     Switch counterSwitch;
-    // DecodeColorSensorB colorSensorB;
+    // DecodeColorSensorLeft colorSensorLeft;
     int ballIndicator = 0;
     //DecodeIntakeMotor decodeIntakeMotor;
 
@@ -27,36 +28,36 @@ public class BioBuzzTestColorSensor extends LinearOpMode {
 
 
         // Put your initializations here
-        colorSensorA = new DecodeColorSensorA(hardwareMap, telemetry, "colorSensorA");
-        counterSwitch = new Switch(hardwareMap,"counterSwitch", Switch.SwitchType.NORMALLY_OPEN);
-        //colorSensorB = new DecodeColorSensorB(hardwareMap, telemetry, "colorSensorRight");
-        //decodeIntakeMotor = new DecodeIntakeMotor(hardwareMap, telemetry);
+        colorSensorRight = new ColorSensorA(hardwareMap, telemetry, "colorSensorRight");
+        // counterSwitch = new Switch(hardwareMap,"counterSwitch", Switch.SwitchType.NORMALLY_OPEN);
+        colorSensorLeft = new ColorSensorB(hardwareMap, telemetry, "colorSensorRight");
+        // BiobuzIntakeMotor = new DecodeIntakeMotor(hardwareMap, telemetry);
         // Wait for the start button
         telemetry.addData(">", "Press Start to run");
         telemetry.update();
         waitForStart();
-        colorSensorA.sensor.turnSensorOn();
-        //colorSensorB.sensor.turnSensorOn();
-        //decodeIntakeMotor.intake();
+        colorSensorRight.sensor.turnSensorOn();
+        colorSensorLeft.sensor.turnSensorOn();
+        // decodeIntakeMotor.intake();
 
         // Put your calls here - they will not run in a loop
 
         while (opModeIsActive()) {
 
 
-            colorSensorA.sensor.updateDataDistanceAndColor();
-            colorSensorA.sensor.displayColorSensorDistance(telemetry);
-            colorSensorA.sensor.displayColorData(telemetry);
-            if (colorSensorA.sensor.getDistance(DistanceUnit.CM) < 4.0 /*|| counterSwitch.isPressed() == true*/)  {
+            colorSensorRight.sensor.updateDataDistanceAndColor();
+            colorSensorRight.sensor.displayColorSensorDistance(telemetry);
+            colorSensorRight.sensor.displayColorData(telemetry);
+            if (colorSensorRight.sensor.getDistance(DistanceUnit.CM) < 4.0 /*|| counterSwitch.isPressed() == true*/)  {
                     ballIndicator ++;
             }
             telemetry.addData("Ball Count: ", ballIndicator);
-            telemetry.addData("A Color......", colorSensorA.sensor.getMostLikelyColor().toString());
+            telemetry.addData("A Color......", colorSensorRight.sensor.getMostLikelyColor().toString());
             telemetry.addData("","");
-           /* colorSensorB.sensor.updateDataDistanceAndColor();
-            colorSensorB.sensor.displayColorSensorDistance(telemetry);
-            colorSensorB.sensor.displayColorData(telemetry);
-            telemetry.addData("B Color......", colorSensorB.sensor.getMostLikelyColor().toString()); */
+            colorSensorLeft.sensor.updateDataDistanceAndColor();
+            colorSensorLeft.sensor.displayColorSensorDistance(telemetry);
+            colorSensorLeft.sensor.displayColorData(telemetry);
+            telemetry.addData("B Color......", colorSensorLeft.sensor.getMostLikelyColor().toString());
             telemetry.addData(">", "Press Stop to end test.");
 
             telemetry.update();

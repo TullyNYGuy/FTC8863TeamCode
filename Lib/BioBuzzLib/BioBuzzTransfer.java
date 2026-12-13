@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.Configuration;
+import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogOnChange;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogging;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.FTCRobotSubsystem;
 
@@ -19,14 +20,17 @@ public class BioBuzzTransfer implements FTCRobotSubsystem {
     private DataLogging logFile;
     private boolean loggingOn = false;
     private ElapsedTime clearingTime;
+    private ElapsedTime ballInterval;
     private boolean clearingInProgress = false;
     private BioBuzzIntakeMotor intakeMotor;
+    private DataLogOnChange logCommentOnChangeTransfer;
     public BioBuzzTransfer(HardwareMap hardware, Telemetry telemetry,int initialBallCount, BioBuzzIntakeMotor intakeMotor) {
         motor = new BioBuzzTransferMotor(hardware,telemetry);
         colorSensor = new BioBuzzColorSensorController(hardware,telemetry);
         ballCount = initialBallCount; ballInProgress = false;
         clearingTime = new ElapsedTime();
         this.intakeMotor = intakeMotor;
+        this.ballInterval = new ElapsedTime();
     }
     public void intake() {
         motor.transfer();
@@ -61,21 +65,32 @@ public class BioBuzzTransfer implements FTCRobotSubsystem {
         return motor.init(config) && colorSensor.init(config);
 
     }
+    private void logCommentTransfer(String comment) {
+        if (loggingOn && logFile != null) {
+            logCommentOnChangeTransfer.log(getName() + " " + comment);
+        }
+    }
+    public void stopTransfer() {
+
+            off();
+            if(intakeMotor != null)
+                intakeMotor.outtake();
+
+    }
 
     @Override
     public void update() {
         if(isOn()) {
             if (ballInProgress) {
-                if (!colorSensor.isPollenPresent()) ballInProgress = false;
+                if (!colorSensor.isPollenPresent()){
+                    ballInProgress = false; ballInterval.reset();
+                }
             } else {
-                if (colorSensor.isPollenPresent()) {
+                if (colorSensor.isPollenPresent()&& ballInterval.milliseconds() > 50) {
                     ballInProgress = true;
                     ballCount = ballCount + 1;
-                    if (ballCount>=MAX_BALL_COUNT) {
-                        off();
-                        if(intakeMotor != null)
-                            intakeMotor.outtake();
-                    }
+                    logCommentTransfer("Found new ball. current count "+ballCount+" balls");
+                   //if (ballCount>=MAX_BALL_COUNT) stopTransfer();
                 }
             }
         } else {
@@ -102,7 +117,7 @@ public class BioBuzzTransfer implements FTCRobotSubsystem {
         // setup logging for the objects that make up this subsystem
         motor.setDataLog(logFile);
          colorSensor.setDataLog(logFile);
-
+        logCommentOnChangeTransfer = new DataLogOnChange(logFile);
 
     }
 

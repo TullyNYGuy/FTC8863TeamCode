@@ -111,7 +111,7 @@ public class BioBuzzPollenShooterMotor implements FTCRobotSubsystem {
         }
 
     }
-    private final String SUB_SYSTEM_NAME = BioBuzzRobot.HardwareName.POLLEN_SHOOTER_SERVO.hwName;
+    private final String SUB_SYSTEM_NAME = BioBuzzRobot.HardwareName.POLLEN_SHOOTER_MOTOR.hwName;
 
     /**
      * Property that holds a log file

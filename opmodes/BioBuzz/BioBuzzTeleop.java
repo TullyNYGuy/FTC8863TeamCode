@@ -169,11 +169,11 @@ public class BioBuzzTeleop extends LinearOpMode {
 //              //  simpleMecanumDrive(gamepad1);
 //            }
 
-//            robot.mecanumDrive.follower.manual(
-//                    -gamepad.gamepad1LeftJoyStickYValue,
-//                    -gamepad.gamepad1LeftJoyStickXValue,
-//                    -gamepad.gamepad1RightJoyStickXValue
-//            );
+            robot.mecanumDrive.follower.manual(
+                    -gamepad.gamepad1LeftJoyStickYValue,
+                    -gamepad.gamepad1LeftJoyStickXValue,
+                    -gamepad.gamepad1RightJoyStickXValue
+            );
 
 //            if (gamepad.getDrivingMode() == DrivingMode.FIELD_CENTRIC) {
 //                                    telemetry.addData("FIELD CENTRIC driving", "!");
