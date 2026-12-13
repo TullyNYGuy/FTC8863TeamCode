@@ -72,10 +72,8 @@ public class BioBuzzPollenShooterServo implements FTCRobotSubsystem {
     public BioBuzzPollenShooterServo(HardwareMap hardwareMap, Telemetry telemetry) {
         shooterServo = new Servo8863New(SUB_SYSTEM_NAME, hardwareMap, telemetry);
 
-        shooterServo.addPosition("initPosition", initPosition, 250, TimeUnit.MILLISECONDS);
-        shooterServo.addPosition("shortPosition", shortPosition, 250, TimeUnit.MILLISECONDS);
-        shooterServo.addPosition("mediumPosition", mediumPosition, 250, TimeUnit.MILLISECONDS);
-        shooterServo.addPosition("longPosition", longPosition, 250, TimeUnit.MILLISECONDS);
+        shooterServo.addPosition("blockPosition", blockPosition, 250, TimeUnit.MILLISECONDS);
+        shooterServo.addPosition("unblockPosition", unblockPosition, 250, TimeUnit.MILLISECONDS);
         shooterServo.addPosition("shutdownPosition", shutdownPosition, 250, TimeUnit.MILLISECONDS);
         // old lift was forward direction
         shooterServo.setDirection(Servo.Direction.FORWARD);
@@ -97,55 +95,29 @@ public class BioBuzzPollenShooterServo implements FTCRobotSubsystem {
     //          Commands
     //*********************************************************************************************
 
-    public void initPosition() {
-        shooterServo.setPosition("initPosition");
-        logCommand("Init position");
+    public void blockPosition() {
+        shooterServo.setPosition("blockPosition");
+        logCommand("Block position");
     }
 
-    public void shortPosition() {
-        shooterServo.setPosition("shortPosition");
-        logCommand("short Position");
-    }
-
-    public void mediumPosition() {
-        shooterServo.setPosition("mediumPosition");
-        logCommand("medium Position");
-    }
-
-    public void longPosition() {
-        shooterServo.setPosition("longPosition");
-        logCommand("long Position");
+    public void setUnblockPosition() {
+        shooterServo.setPosition("unblockPosition");
+        logCommand("Unblock Position");
     }
 
     @Override
     public void shutdown() {
-        initPosition();
+        blockPosition();
         logCommand("shutdown");
     }
 
-
-    public void bumpUpBig() {
-        shooterServo.bump(0.1);
-    }
-
-    public void bumpDownBig() {
-        shooterServo.bump(-0.1);
-    }
-
-    public void bumpUpSmall() {
-        shooterServo.bump(0.01);
-    }
-
-    public void bumpDownSmall() {
-        shooterServo.bump(-0.01);
-    }
 
     //*********************************************************************************************
     //          Feedback
     //*********************************************************************************************
     public boolean isPositionReached() {
         boolean result = shooterServo.isPositionReached();
-        logComment("pollen hood servo position reached = " + Boolean.toString(result));
+        logComment("pollen shooter servo position reached = " + Boolean.toString(result));
         return result;
     }
 
