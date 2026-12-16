@@ -10,42 +10,76 @@ import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogging;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.FTCRobotSubsystem;
 
 public class BioBuzzTransfer implements FTCRobotSubsystem {
+    private enum States {
+        OFF,
+        INTAKING,
+        WAITING_FOR_TRANSFER_WHILE_OUTTAKING,
+        WAITING_FOR_TRANSFER,
+        TRANSFERRING_TO_SHOOTER,
+        OUTTAKING
+    }
+    private States currentState = States.OFF;
+
     private final String SUB_SYSTEM_NAME = BioBuzzRobot.HardwareName.TRANSFER.hwName;
     private final int MAX_BALL_COUNT = 4;
     private final int CLEARING_TIME_MS = 2000;
-    private BioBuzzTransferMotor motor;
+    private BioBuzzTransferMotor transferMotor;
     private BioBuzzColorSensorController colorSensor;
     private int ballCount;
     private boolean ballInProgress;
     private DataLogging logFile;
     private boolean loggingOn = false;
-    private ElapsedTime clearingTime;
+    private ElapsedTime intakeTimer;
+    private ElapsedTime transferTimer;
     private ElapsedTime ballInterval;
     private boolean clearingInProgress = false;
     private BioBuzzIntakeMotor intakeMotor;
     private DataLogOnChange logCommentOnChangeTransfer;
     public BioBuzzTransfer(HardwareMap hardware, Telemetry telemetry,int initialBallCount, BioBuzzIntakeMotor intakeMotor) {
-        motor = new BioBuzzTransferMotor(hardware,telemetry);
+        transferMotor = new BioBuzzTransferMotor(hardware,telemetry);
         colorSensor = new BioBuzzColorSensorController(hardware,telemetry);
         ballCount = initialBallCount; ballInProgress = false;
-        clearingTime = new ElapsedTime();
+        intakeTimer = new ElapsedTime();
+        transferTimer = new ElapsedTime();
         this.intakeMotor = intakeMotor;
         this.ballInterval = new ElapsedTime();
     }
+
+    // ***************************
+    // commands
+    //****************************
+
     public void intake() {
-        motor.transfer();
+        intakeMotor.intake();
+        transferMotor.transfer();
+        currentState = States.INTAKING;
     }
+
+    public void transferToShooter() {
+        transferMotor.transfer();
+        // the color sensor will start to detect after a delay that allows the pollen to clear
+        colorSensor.resetObjectDetection();
+        transferTimer.reset();
+        currentState = States.TRANSFERRING_TO_SHOOTER;
+    }
+
     public void off() {
-        motor.off();
+        intakeMotor.off();
+        transferMotor.off();
+        currentState = States.OFF;
     }
+
+    public void outtake() {
+        intakeMotor.outtake();
+        transferMotor.outtake();
+        intakeTimer.reset();
+        currentState = States.OUTTAKING;
+    }
+
     public boolean isOn() {
-        return motor.isOn();
+        return transferMotor.isOn();
     }
-    public void clearBalls() {
-        clearingInProgress = true;
-        clearingTime.reset();
-        intake();
-    }
+
     public int getBallCount() {
         return ballCount;
     }
@@ -56,13 +90,13 @@ public class BioBuzzTransfer implements FTCRobotSubsystem {
 
     @Override
     public boolean isInitComplete() {
-        return motor.isInitComplete()&& colorSensor.isInitComplete();
+        return transferMotor.isInitComplete() && colorSensor.isInitComplete();
 
     }
 
     @Override
     public boolean init(Configuration config) {
-        return motor.init(config) && colorSensor.init(config);
+        return transferMotor.init(config) && colorSensor.init(config);
 
     }
     private void logCommentTransfer(String comment) {
@@ -80,34 +114,65 @@ public class BioBuzzTransfer implements FTCRobotSubsystem {
 
     @Override
     public void update() {
-        if(isOn()) {
-            if (ballInProgress) {
-                if (!colorSensor.isPollenPresent()){
-                    ballInProgress = false; ballInterval.reset();
+        switch(currentState) {
+            case OFF:
+                // the intake and the transfer are off
+                break;
+            case INTAKING:
+                // the intake and the transfer are running
+                // look for the 4th pollen while we intake
+                if (colorSensor.isObjectPresentLongTerm()) {
+                    // there are 4 pollen in the robot
+                    transferMotor.off();
+                    // get rid of excess pollen
+                    intakeMotor.outtake();
+                    intakeTimer.reset();
+                    currentState = States.WAITING_FOR_TRANSFER_WHILE_OUTTAKING;
                 }
-            } else {
-                if (colorSensor.isPollenPresent()&& ballInterval.milliseconds() > 50) {
-                    ballInProgress = true;
-                    ballCount = ballCount + 1;
-                    logCommentTransfer("Found new ball. current count "+ballCount+" balls");
-                   //if (ballCount>=MAX_BALL_COUNT) stopTransfer();
+                break;
+            case WAITING_FOR_TRANSFER_WHILE_OUTTAKING:
+                // the intake is running backwards to clear excess balls
+                if (intakeTimer.milliseconds() > 500) {
+                    // after this time we assume that any balls have been cleared out of the intake
+                    intakeMotor.off();
+                    currentState = States.WAITING_FOR_TRANSFER;
                 }
-            }
-        } else {
-            if (clearingInProgress && clearingTime.milliseconds()>CLEARING_TIME_MS){
-                clearingInProgress = false;
-                ballCount = 0;
-                ballInProgress = false;
-                intake();
-                if(intakeMotor != null)
+                break;
+            case WAITING_FOR_TRANSFER:
+                // the intake and the transfer are off
+                // there are 4 pollen and the intake has finished running backwards
+                // sit here waiting for a command to transfer to the shooter
+                break;
+            case TRANSFERRING_TO_SHOOTER:
+                // the transfer is running. The intake may be running backwards clearing balls, or it may be off.
+                // if the driver immediately request shots then we might still be running the intake
+                // backwards to clear the intake while the shooting starts
+                if (intakeTimer.milliseconds() > 500) {
+                    // after this time we assume that any balls have been cleared out of the intake
+                    intakeMotor.off();
+                }
+                if (transferTimer.milliseconds() > 500) {
+                    // we assume all the balls have been shot
+                    // start the intake process again automatically
                     intakeMotor.intake();
-            }
+                    transferMotor.transfer();
+                    currentState = States.INTAKING;
+                }
+                break;
+            case OUTTAKING:
+                if (intakeTimer.milliseconds() > 1000) {
+                    // we assume that all balls are out of the intake and transfer
+                    intakeMotor.off();
+                    transferMotor.off();
+                    currentState = States.OFF;
+                }
+                break;
         }
     }
 
     @Override
     public void shutdown() {
-        motor.shutdown();
+        transferMotor.shutdown();
 
     }
 
@@ -115,7 +180,7 @@ public class BioBuzzTransfer implements FTCRobotSubsystem {
     public void setDataLog(DataLogging logFile) {
         this.logFile = logFile;
         // setup logging for the objects that make up this subsystem
-        motor.setDataLog(logFile);
+        transferMotor.setDataLog(logFile);
          colorSensor.setDataLog(logFile);
         logCommentOnChangeTransfer = new DataLogOnChange(logFile);
 
@@ -124,14 +189,14 @@ public class BioBuzzTransfer implements FTCRobotSubsystem {
     @Override
     public void enableDataLogging() {
         this.loggingOn = true;
-        motor.enableDataLogging();
+        transferMotor.enableDataLogging();
         colorSensor.enableDataLogging();
     }
 
     @Override
     public void disableDataLogging() {
         this.loggingOn = false;
-        motor.disableDataLogging();
+        transferMotor.disableDataLogging();
         colorSensor.disableDataLogging();
 
     }
