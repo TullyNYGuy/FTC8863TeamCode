@@ -79,6 +79,7 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
     private DataLogOnChange logCommandOnchange;
     private DataLogOnChange logCommentOnChangeRightSensor;
     private DataLogOnChange logCommentOnChangeLeftSensor;
+    private DataLogOnChange logStateOnChange;
 
     private ColorSensorA intakeColorSensorRight;
     private ColorSensorB intakeColorSensorLeft;
@@ -152,6 +153,12 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
     private void logCommentLeftSensor(String comment) {
         if (loggingOn && logFile != null) {
             logCommentOnChangeLeftSensor.log(getName() + " " + comment);
+        }
+    }
+
+    private void logState() {
+        if (loggingOn && logFile != null) {
+            logStateOnChange.log(getName() + " state = " + currentState.toString());
         }
     }
 
@@ -266,6 +273,7 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
     //*********************************************************************************************
     @Override
     public void update() {
+        logState();
         // State machine that looks for an object that is stationary in front of the sensors rather than attempting to
         // track the number of objects passing by the sensor.
         switch (currentState) {
