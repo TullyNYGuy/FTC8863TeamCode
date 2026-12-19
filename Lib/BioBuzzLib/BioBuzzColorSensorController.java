@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Lib.BioBuzzLib;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -10,10 +11,15 @@ import org.firstinspires.ftc.teamcode.Lib.FTCLib.Configuration;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogOnChange;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogging;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.FTCRobotSubsystem;
-//import org.firstinspires.ftc.teamcode.Lib.IntoTheDeepLib.ITDColorSensorA;
-////import org.firstinspires.ftc.teamcode.Lib.IntoTheDeepLib.ITDColorSensorB;
 
 public class BioBuzzColorSensorController implements FTCRobotSubsystem {
+    private enum States {
+        NO_OBJECT_DETECTED,
+        OBJECT_DETECTED,
+        OBJECT_PRESENT_LONG_TERM,
+        DELAY_BEFORE_RESETTING_OBJECT_DETECTION
+    }
+    private States currentState = States.NO_OBJECT_DETECTED;
 
     //*********************************************************************************************
     //          ENUMERATED TYPES
@@ -73,9 +79,12 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
     private DataLogOnChange logCommandOnchange;
     private DataLogOnChange logCommentOnChangeRightSensor;
     private DataLogOnChange logCommentOnChangeLeftSensor;
+    private DataLogOnChange logStateOnChange;
 
     private ColorSensorA intakeColorSensorRight;
     private ColorSensorB intakeColorSensorLeft;
+
+    private ElapsedTime timer;
     private Color pollenColorRight = Color.UNKNOWN;
     private Color pollenColorLeft = Color.UNKNOWN;
     private final String COLOR_SENSOR_RIGHT_NAME = BioBuzzRobot.HardwareName.COLOR_SENSOR_RIGHT.hwName;
@@ -85,6 +94,28 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
 
     public boolean isSensorOn() {
         return sensorOn;
+    }
+
+    // the time that an object has to be in the intake in order to be determined to be detected
+    // in milliseconds
+    private double objectDetectionDelay = 500;
+
+    public void setObjectDetectionDelay(double objectDetectionDelay) {
+        // the object detection delay has to be positive
+        if (objectDetectionDelay < 0) {
+            objectDetectionDelay = 0;
+        }
+        this.objectDetectionDelay = objectDetectionDelay;
+    }
+
+    private double detectionStartDelay = 100;
+
+    public void setDetectionStartDelay(double detectionStartDelay) {
+        // the object detection start delay has to be positive
+        if (detectionStartDelay < 0 ) {
+            detectionStartDelay = 0;
+        }
+        this.detectionStartDelay = detectionStartDelay;
     }
 
     //*********************************************************************************************
@@ -98,6 +129,7 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
         intakeColorSensorLeft = new ColorSensorB(hardwareMap, telemetry, COLOR_SENSOR_LEFT_NAME);
         // turn on the lights
         colorSensorsOn();
+        timer = new ElapsedTime();
     }
 
     //*********************************************************************************************
@@ -124,6 +156,12 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
         }
     }
 
+    private void logState() {
+        if (loggingOn && logFile != null) {
+            logStateOnChange.log(getName() + " state = " + currentState.toString());
+        }
+    }
+
     /**
      * This method gets fresh color data from the color sensor. Communication with the sensor takes
      * time. So only call this once in each update. Don't combine it with getFreshDistanceFromSensor().
@@ -132,7 +170,6 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
         intakeColorSensorRight.sensor.updateDataColor();
         // using the just updated HSV values, determine the color seen by the pollen
         pollenColorRight = intakeColorSensorRight.sensor.getMostLikelyColor();
-        ;
         // logComment2("Front Sample color = " + pollenColorRight.toString());
     }
 
@@ -197,6 +234,13 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
         }
     }
 
+    public boolean isObjectPresentLongTerm() {
+        if (currentState == States.OBJECT_PRESENT_LONG_TERM) {
+            return true;
+        } else {
+            return false;
+        }
+    }
     public void colorSensorsOn() {
         logCommand("Color sensors on");
         intakeColorSensorRight.sensor.turnSensorOn();
@@ -211,6 +255,12 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
         sensorOn = false;
     }
 
+    public void resetObjectDetection() {
+        // allow a delay while objects clear out of the area of the sensors
+        currentState = States.DELAY_BEFORE_RESETTING_OBJECT_DETECTION;
+        timer.reset();
+    }
+
     private void getFreshData() {
         getFreshDistanceFromLeftSensor();
         getFreshDistanceFromRightSensor();
@@ -223,6 +273,53 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
     //*********************************************************************************************
     @Override
     public void update() {
+        logState();
+        // State machine that looks for an object that is stationary in front of the sensors rather than attempting to
+        // track the number of objects passing by the sensor.
+        switch (currentState) {
+            case NO_OBJECT_DETECTED:
+                if (isPollenPresent()) {
+                    // an object was detected, start a timer. The object has to be continuously present until
+                    // the timer trips in order to be determined to be present. This will allow balls to
+                    // pass by the sensors and only detect a ball that sits in front of the sensor for a long
+                    // time.
+                    timer.reset();
+                    currentState = States.OBJECT_DETECTED;
+                }
+                break;
+            case OBJECT_DETECTED:
+                if (!isPollenPresent()) {
+                    // If the object disappears before the timer trips, then it was only there
+                    // temporarily, i.e. it was just passing by the sensors on its way up the transfer
+                    // chute.
+                    currentState = States.NO_OBJECT_DETECTED;
+                } else {
+                    // The object detection delay should be a long time (500ms?). The transfer will continue to run during
+                    // this time but I don't think it will do any damage to the transfer.
+                    if (timer.milliseconds() > objectDetectionDelay) {
+                        // The object has been in front of the sensors for a long time. It must be stopped there.
+                        // This should be the 4th ball.
+                        currentState = States.OBJECT_PRESENT_LONG_TERM;
+                    }
+                }
+                break;
+            case OBJECT_PRESENT_LONG_TERM:
+                if (!isPollenPresent()) {
+                    // If the object disappears, restart
+                    currentState = States.NO_OBJECT_DETECTED;
+                }
+                // sit here until there is a reset command is received that tells us to start looking for objects again.
+                break;
+            case DELAY_BEFORE_RESETTING_OBJECT_DETECTION:
+                // A reset command placed us into this state. We are going to delay looking for an object for a bit
+                // just to give the balls time to clear out of the transfer while they are being shot.
+                if (timer.milliseconds() > detectionStartDelay) {
+                    // We have allowed enough time for objects to clear out of the area of the sensors
+                    // We can now start looking for objects
+                    currentState = States.NO_OBJECT_DETECTED;
+                }
+                break;
+        }
     }
 
     @Override

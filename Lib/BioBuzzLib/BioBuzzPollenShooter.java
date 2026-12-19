@@ -232,7 +232,7 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
     public void startShooting() {
         shooterServo.unblockPosition();
         if(transfer != null)
-            transfer.clearBalls();
+            transfer.transferToShooter();
     }
 
     public void courseRPMIncrease() {

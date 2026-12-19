@@ -46,12 +46,9 @@ public class BioBuzzPollenTurretServoA implements FTCRobotSubsystem {
 
     private double initPosition = 0.5;
     private double leftPosition = 0.00;
-    private double rightPosition = 0.1;
-
-    //New index position (hood down)  = .06
-    //Max position (hood up)  = .35
-
+    private double rightPosition = 1.0;
     private double shutdownPosition = initPosition;
+    private double offset= 0;
 
     private final String SUB_SYSTEM_NAME = BioBuzzRobot.HardwareName.POLLEN_TURRET_SERVO_A.hwName;
 
@@ -73,9 +70,9 @@ public class BioBuzzPollenTurretServoA implements FTCRobotSubsystem {
     public BioBuzzPollenTurretServoA(HardwareMap hardwareMap, Telemetry telemetry) {
         turretServo = new Servo8863New(SUB_SYSTEM_NAME, hardwareMap, telemetry);
 
-        turretServo.addPosition("initPosition", initPosition, 250, TimeUnit.MILLISECONDS);
-        turretServo.addPosition("leftPosition", leftPosition, 250, TimeUnit.MILLISECONDS);
-        turretServo.addPosition("rightPosition", rightPosition, 250, TimeUnit.MILLISECONDS);
+        turretServo.addPosition("initPosition", initPosition+offset, 250, TimeUnit.MILLISECONDS);
+        turretServo.addPosition("leftPosition", leftPosition+offset, 250, TimeUnit.MILLISECONDS);
+        turretServo.addPosition("rightPosition", rightPosition+offset, 250, TimeUnit.MILLISECONDS);
         turretServo.addPosition("shutdownPosition", shutdownPosition, 250, TimeUnit.MILLISECONDS);
         // old lift was forward direction
         turretServo.setDirection(Servo.Direction.FORWARD);
