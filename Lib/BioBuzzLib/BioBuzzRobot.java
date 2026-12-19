@@ -260,8 +260,8 @@ public class BioBuzzRobot implements FTCRobot {
 //        }
 
         // setup the goals
-        redGoal = new BioBuzzTarget(new Pose2D(DistanceUnit.INCH, -58.3, 55.6, AngleUnit.DEGREES, 0));
-        blueGoal = new BioBuzzTarget(new Pose2D(DistanceUnit.INCH, -58.3, -55.6, AngleUnit.DEGREES, 0));
+//        redGoal = new BioBuzzTarget(new Pose2D(DistanceUnit.INCH, -58.3, 55.6, AngleUnit.DEGREES, 0));
+ //       blueGoal = new BioBuzzTarget(new Pose2D(DistanceUnit.INCH, -58.3, -55.6, AngleUnit.DEGREES, 0));
         // set a goal for the turntable controller so that it is not null when updates run during auto init
         setAllianceColor(AllianceColorTeamLocation.getAllianceColor());
 

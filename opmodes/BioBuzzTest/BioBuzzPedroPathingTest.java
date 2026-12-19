@@ -5,12 +5,6 @@ import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
-import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.Scheduler;
-import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.*;
-import static com.pedropathing.ivy.groups.Groups.sequential;
-import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.pedropathing.paths.interpolator.Interpolator;
@@ -77,7 +71,7 @@ public class BioBuzzPedroPathingTest extends LinearOpMode {
     @Override
     public void runOpMode() {
         robotLight = new GobildaRGBIndicator(hardwareMap,telemetry,"Daryl");
-        Scheduler.reset();
+        //Scheduler.reset();
         timer= new ElapsedTime();
         follower = Constants.create(hardwareMap);
         follower.setPose(start);

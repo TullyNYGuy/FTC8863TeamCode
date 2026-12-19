@@ -151,56 +151,56 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
     private void calculateRPMAndHoodServoPosition() {
         // set the rpm of the shooter motor and the servo hood position based on the distance to the goal,
         // as measured from the intake of the robot
-        robotRangeToTarget = goal.getShooterRangeToTarget(robotPose, DistanceUnit.INCH);
-        if (robotRangeToTarget >= 128) {
-            hoodPosition = HoodPositions.LONG;
-            requestedRPM = 5100;
-        } else if (robotRangeToTarget >= 122) {
-            hoodPosition = HoodPositions.LONG;
-            requestedRPM = 4950;
-        } else if (robotRangeToTarget >= 96) {
-            hoodPosition = HoodPositions.MEDIUM;
-            requestedRPM = 4100;
-        } else if (robotRangeToTarget >= 90) {
-            hoodPosition = HoodPositions.MEDIUM;
-            requestedRPM = 4100;
-        } else if (robotRangeToTarget >= 84) {
-            hoodPosition = HoodPositions.MEDIUM;
-            requestedRPM = 4100;
-        } else if (robotRangeToTarget >= 78) {
-            hoodPosition = HoodPositions.LONG;
-            requestedRPM = 4100;
-        } else if (robotRangeToTarget >= 72) {
-            hoodPosition = HoodPositions.LONG;
-            requestedRPM = 4100;
-        } else if (robotRangeToTarget >= 66) {
-            hoodPosition = HoodPositions.LONG;
-            requestedRPM = 4100;
-        } else if (robotRangeToTarget >= 60) {
-            hoodPosition = HoodPositions.LONG;
-            requestedRPM = 4100;
-        } else if (robotRangeToTarget >= 54) {
-            hoodPosition = HoodPositions.LONG;
-            requestedRPM = 4100;
-        } else if (robotRangeToTarget >= 48) {
-            hoodPosition = HoodPositions.LONG;
-            requestedRPM = 4100;
-        } else if (robotRangeToTarget >= 42) {
-            hoodPosition = HoodPositions.LONG;
-            requestedRPM = 4100;
-        } else if (robotRangeToTarget >= 36) {
-            hoodPosition = HoodPositions.LONG;
-            requestedRPM = 4100;
-        } else if (robotRangeToTarget >= 30) {
-            hoodPosition = HoodPositions.LONG;
-            requestedRPM = 4100;
-        } else if (robotRangeToTarget >= 24) {
-            hoodPosition = HoodPositions.LONG;
-            requestedRPM = 4100;
-        } else {
-            hoodPosition = HoodPositions.LONG;
-            requestedRPM = 4100;
-        }
+//        robotRangeToTarget = goal.getShooterRangeToTarget(robotPose, DistanceUnit.INCH);
+//        if (robotRangeToTarget >= 128) {
+//            hoodPosition = HoodPositions.LONG;
+//            requestedRPM = 5100;
+//        } else if (robotRangeToTarget >= 122) {
+//            hoodPosition = HoodPositions.LONG;
+//            requestedRPM = 4950;
+//        } else if (robotRangeToTarget >= 96) {
+//            hoodPosition = HoodPositions.MEDIUM;
+//            requestedRPM = 4100;
+//        } else if (robotRangeToTarget >= 90) {
+//            hoodPosition = HoodPositions.MEDIUM;
+//            requestedRPM = 4100;
+//        } else if (robotRangeToTarget >= 84) {
+//            hoodPosition = HoodPositions.MEDIUM;
+//            requestedRPM = 4100;
+//        } else if (robotRangeToTarget >= 78) {
+//            hoodPosition = HoodPositions.LONG;
+//            requestedRPM = 4100;
+//        } else if (robotRangeToTarget >= 72) {
+//            hoodPosition = HoodPositions.LONG;
+//            requestedRPM = 4100;
+//        } else if (robotRangeToTarget >= 66) {
+//            hoodPosition = HoodPositions.LONG;
+//            requestedRPM = 4100;
+//        } else if (robotRangeToTarget >= 60) {
+//            hoodPosition = HoodPositions.LONG;
+//            requestedRPM = 4100;
+//        } else if (robotRangeToTarget >= 54) {
+//            hoodPosition = HoodPositions.LONG;
+//            requestedRPM = 4100;
+//        } else if (robotRangeToTarget >= 48) {
+//            hoodPosition = HoodPositions.LONG;
+//            requestedRPM = 4100;
+//        } else if (robotRangeToTarget >= 42) {
+//            hoodPosition = HoodPositions.LONG;
+//            requestedRPM = 4100;
+//        } else if (robotRangeToTarget >= 36) {
+//            hoodPosition = HoodPositions.LONG;
+//            requestedRPM = 4100;
+//        } else if (robotRangeToTarget >= 30) {
+//            hoodPosition = HoodPositions.LONG;
+//            requestedRPM = 4100;
+//        } else if (robotRangeToTarget >= 24) {
+//            hoodPosition = HoodPositions.LONG;
+//            requestedRPM = 4100;
+//        } else {
+//            hoodPosition = HoodPositions.LONG;
+//            requestedRPM = 4100;
+//        }
     }
 
     //*********************************************************************************************
