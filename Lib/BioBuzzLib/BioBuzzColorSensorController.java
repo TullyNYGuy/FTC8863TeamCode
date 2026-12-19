@@ -304,6 +304,10 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
                 }
                 break;
             case OBJECT_PRESENT_LONG_TERM:
+                if (!isPollenPresent()) {
+                    // If the object disappears, restart
+                    currentState = States.NO_OBJECT_DETECTED;
+                }
                 // sit here until there is a reset command is received that tells us to start looking for objects again.
                 break;
             case DELAY_BEFORE_RESETTING_OBJECT_DETECTION:
