@@ -19,9 +19,13 @@ import org.firstinspires.ftc.teamcode.Lib.FTCLib.Configuration;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogging;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.DrivingMode;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.MatchPhase;
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.math.Pose;
 
 
 import java.util.List;
+
+import Lib.BioBuzzLib.BioBuzzStoreBetweenMatches;
 
 @TeleOp(name = "Teleop BioBuzz", group = "AA")
 //@Disabled
@@ -36,7 +40,7 @@ public class BioBuzzTeleop extends LinearOpMode {
     public BioBuzzGamepad gamepad;
     public Configuration config = null;
     //public BioBuzzField field;
-    public Pose2D startPose;
+//    public Pose2D startPose;
 
     public double rangeToTarget = 0;
 
@@ -50,7 +54,8 @@ public class BioBuzzTeleop extends LinearOpMode {
 
     DataLogging dataLog = null;
 
-
+    //pedro variables
+    private Pose startPose;
     //private Pose2d startPose;
 
     @Override
@@ -86,10 +91,10 @@ public class BioBuzzTeleop extends LinearOpMode {
         robot.createRobot();
         robot.setAllianceColor(AllianceColorTeamLocation.getAllianceColor());
 
-        // default the starting pose of the robot if there is no previously saved pose - like from auto
-//        startPose = BioBuzzStoreBetweenMatches.startingPose;
+//         default the starting pose of the robot if there is no previously saved pose - like from auto
+//        startPose = BioBuzzStoreBetweenMatches.startPose;
 //        if (startPose == null) {
-//            startPose = new Pose2D(DistanceUnit.INCH, 70.5, -32.5, AngleUnit.DEGREES, 0);
+            //startPose = new Pose2D(DistanceUnit.INCH, 70.5, -32.5, AngleUnit.DEGREES, 0);
 //        }
         // set start pose
 

@@ -77,7 +77,7 @@ public class BioBuzzPedroPathingTest extends LinearOpMode {
     @Override
     public void runOpMode() {
         robotLight = new GobildaRGBIndicator(hardwareMap,telemetry,"Daryl");
-        Scheduler.reset();
+//        Scheduler.reset();
         timer= new ElapsedTime();
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
