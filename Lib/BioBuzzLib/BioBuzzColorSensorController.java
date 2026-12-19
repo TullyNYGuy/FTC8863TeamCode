@@ -99,6 +99,9 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
     // the time that an object has to be in the intake in order to be determined to be detected
     // in milliseconds
     private double objectDetectionDelay = 500;
+    // the time interval used to recheck if long term pollen is still present
+    // in milliseconds
+    private double objectRecheckInterval = 500;
 
     public void setObjectDetectionDelay(double objectDetectionDelay) {
         // the object detection delay has to be positive
@@ -300,13 +303,17 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
                         // The object has been in front of the sensors for a long time. It must be stopped there.
                         // This should be the 4th ball.
                         currentState = States.OBJECT_PRESENT_LONG_TERM;
+                        timer.reset();
                     }
                 }
                 break;
             case OBJECT_PRESENT_LONG_TERM:
-                if (!isPollenPresent()) {
-                    // If the object disappears, restart
-                    currentState = States.NO_OBJECT_DETECTED;
+                if (timer.milliseconds()>=objectRecheckInterval) {
+                    if (!isPollenPresent()) {
+                        // If the object disappears, restart
+                        currentState = States.NO_OBJECT_DETECTED;
+                    }
+                    timer.reset();
                 }
                 // sit here until there is a reset command is received that tells us to start looking for objects again.
                 break;
