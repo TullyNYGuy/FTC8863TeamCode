@@ -40,7 +40,45 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  * phone so that there is a digital device on the digital port and give it a name. You will pass
  * that name into the constructor for the class.
  */
-public class BeamSensor {
+public class BeamSensor implements OpenClosedSensor {
+    @Override
+    public void updateState() {
+
+    }
+
+    @Override
+    public OpenClosedState getState() {
+        if (getBlocked())
+            return OpenClosedState.OPEN;
+        else
+            return OpenClosedState.CLOSED;
+    }
+
+    @Override
+    public boolean isOpen() {
+        return getState() == OpenClosedState.OPEN;
+    }
+
+    @Override
+    public boolean isClosed() {
+        return getState() == OpenClosedState.CLOSED;
+
+    }
+
+    @Override
+    public void turnOn() {
+
+    }
+
+    @Override
+    public void turnOff() {
+
+    }
+
+    @Override
+    public boolean isOn() {
+        return true;
+    }
 
     //*********************************************************************************************
     //          ENUMERATED TYPES
@@ -82,8 +120,8 @@ public class BeamSensor {
     private BeamStateInternal nextState = BeamStateInternal.UNBLOCKED;
     private BeamSensorType beamSensorType = BeamSensorType.NORMALLY_UNBLOCKED;
     private boolean bumped = false;
-    private DigitalChannel beamInput;
-    private ElapsedTime timer;
+    private final DigitalChannel beamInput;
+    private final ElapsedTime timer;
     private double debounceLengthInMs = 40;
 
     //*********************************************************************************************
@@ -120,7 +158,11 @@ public class BeamSensor {
         // force the switch to go through one debounce cycle so that it returns a proper value the
         // first time it is read.
         updateSwitch();
-        Thread.sleep((long)debounceLengthInMs);
+        try {
+            Thread.sleep((long)debounceLengthInMs);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
 
         updateSwitch();
     }
@@ -272,7 +314,7 @@ public class BeamSensor {
      * If the switch is not pressed return true. If it is pressed return false. If it is currently
      * in the middle of debouncing the assumption is that it is not pressed yet so true is returned.
      *
-     * @return
+     * @return true if unblocked
      */
     public boolean isUnblocked() {
         // force an update to run so the state is correct
