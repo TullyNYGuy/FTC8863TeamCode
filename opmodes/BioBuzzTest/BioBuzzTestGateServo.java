@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.BioBuzzPollenShooterServo;
 /**
  * This Opmode is a shell for a linear OpMode. Copy this file and fill in your code as indicated.
  */
-@TeleOp(name = "Decode Test Hood Servo Positions", group = "Test")
+@TeleOp(name = "BioBuzzTestGateServo", group = "Test")
 //@Disabled
 public class BioBuzzTestGateServo extends LinearOpMode {
 
