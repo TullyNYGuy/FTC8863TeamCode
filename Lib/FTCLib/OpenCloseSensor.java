@@ -2,14 +2,14 @@ package Lib.FTCLib;
 
 
 
-public interface OpenClosedSensor {
-    public enum OpenClosedState {
+public interface OpenCloseSensor {
+    public enum OpenCloseState {
         OPEN,
         CLOSED
     };
 
     void updateState();
-    OpenClosedState getState();
+    OpenCloseState getState();
     boolean isOpen();
     boolean isClosed();
     void turnOn();

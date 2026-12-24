@@ -5,14 +5,13 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.BioBuzzRobot;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.Color;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.Configuration;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogOnChange;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogging;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.FTCRobotSubsystem;
 
-public class BioBuzzColorSensorController implements FTCRobotSubsystem {
+public class BioBuzzPollenSensorController implements FTCRobotSubsystem {
     private enum States {
         NO_OBJECT_DETECTED,
         OBJECT_DETECTED,
@@ -81,12 +80,9 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
     private DataLogOnChange logCommentOnChangeLeftSensor;
     private DataLogOnChange logStateOnChange;
 
-    private ColorSensorA intakeColorSensorRight;
-    private ColorSensorB intakeColorSensorLeft;
+
 
     private ElapsedTime timer;
-    private Color pollenColorRight = Color.UNKNOWN;
-    private Color pollenColorLeft = Color.UNKNOWN;
     private final String COLOR_SENSOR_RIGHT_NAME = BioBuzzRobot.HardwareName.COLOR_SENSOR_RIGHT.hwName;
     private final String COLOR_SENSOR_LEFT_NAME = BioBuzzRobot.HardwareName.COLOR_SENSOR_LEFT.hwName;
     private final String SUB_SYSTEM_NAME = BioBuzzRobot.HardwareName.COLOR_SENSOR_CONTROLLER.hwName;
@@ -127,7 +123,7 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
     // the function that builds the class when an object is created
     // from it
     //*********************************************************************************************
-    public BioBuzzColorSensorController(HardwareMap hardwareMap, Telemetry telemetry) {
+    public BioBuzzPollenSensorController(HardwareMap hardwareMap, Telemetry telemetry) {
         intakeColorSensorRight = new ColorSensorA(hardwareMap, telemetry, COLOR_SENSOR_RIGHT_NAME);
         intakeColorSensorLeft = new ColorSensorB(hardwareMap, telemetry, COLOR_SENSOR_LEFT_NAME);
         // turn on the lights

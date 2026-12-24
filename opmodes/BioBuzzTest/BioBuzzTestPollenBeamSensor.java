@@ -3,28 +3,24 @@ package org.firstinspires.ftc.teamcode.opmodes.BioBuzzTest;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.BioBuzzColorSensorController;
-import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.ColorSensorA;
-import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.ColorSensorB;
-import org.firstinspires.ftc.teamcode.Lib.FTCLib.Switch;
+import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.BioBuzzPollenSensorController;
 
 /**
  * This Opmode is a shell for a linear OpMode. Copy this file and fill in your code as indicated.
  */
 @TeleOp(name = "BioBuzz Test Pollen", group = "Test")
 //@Disabled
-public class BioBuzzTestPollen extends LinearOpMode {
+public class BioBuzzTestPollenBeamSensor extends LinearOpMode {
 
     // Put your variable declarations here
-    BioBuzzColorSensorController pollenSensor;
+    BioBuzzPollenSensorController pollenSensor;
 
     @Override
     public void runOpMode() {
 
 
         // Put your initializations here
-        pollenSensor = new BioBuzzColorSensorController(hardwareMap, telemetry);
+        pollenSensor = new BioBuzzPollenSensorController(hardwareMap, telemetry);
         // BiobuzIntakeMotor = new DecodeIntakeMotor(hardwareMap, telemetry);
         // Wait for the start button
         telemetry.addData(">", "Press Start to run");

@@ -24,7 +24,7 @@ public class BioBuzzTransfer implements FTCRobotSubsystem {
     private final int MAX_BALL_COUNT = 4;
     private final int CLEARING_TIME_MS = 2000;
     private BioBuzzTransferMotor transferMotor;
-    private BioBuzzColorSensorController colorSensor;
+    private BioBuzzPollenSensorController colorSensor;
     private int ballCount;
     private boolean ballInProgress;
     private DataLogging logFile;
@@ -37,7 +37,7 @@ public class BioBuzzTransfer implements FTCRobotSubsystem {
     private DataLogOnChange logCommentOnChangeTransfer;
     public BioBuzzTransfer(HardwareMap hardware, Telemetry telemetry,int initialBallCount, BioBuzzIntakeMotor intakeMotor) {
         transferMotor = new BioBuzzTransferMotor(hardware,telemetry);
-        colorSensor = new BioBuzzColorSensorController(hardware,telemetry);
+        colorSensor = new BioBuzzPollenSensorController(hardware,telemetry);
         ballCount = initialBallCount; ballInProgress = false;
         intakeTimer = new ElapsedTime();
         transferTimer = new ElapsedTime();

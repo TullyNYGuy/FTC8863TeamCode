@@ -86,6 +86,10 @@ public class ColorSensorUpdatable {
         }
     }
 
+    public boolean isSensorOn(){
+        return sensorOn;
+    }
+
     //*********************************************************************************************
     //          Constructors
     //
