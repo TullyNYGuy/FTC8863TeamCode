@@ -95,9 +95,9 @@ public class BioBuzzTeleop extends LinearOpMode {
 
 
         gamepad = new BioBuzzGamepad(gamepad1, gamepad2, robot);
-      //  robot.turntableTrackingController.setGamepad(gamepad);
+        //  robot.turntableTrackingController.setGamepad(gamepad);
 
-       // robot.ballShooter.setControlMode(BioBuzzBallShooter.ShooterControlMode.MANUAL);
+        // robot.ballShooter.setControlMode(BioBuzzBallShooter.ShooterControlMode.MANUAL);
 
         enableBulkReads(hardwareMap, LynxModule.BulkCachingMode.AUTO);
 
@@ -129,7 +129,7 @@ public class BioBuzzTeleop extends LinearOpMode {
         //robot.setColor(color);
         waitForStart();
 
-       // robot.turntableTrackingController.start(100);
+        // robot.turntableTrackingController.start(100);
 
 //            robot.intakeBucketController.getReadyToRun();
 //            while(!robot.intakeBucketController.isGetReadyToRunComplete()) {

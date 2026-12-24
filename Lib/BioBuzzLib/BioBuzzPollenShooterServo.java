@@ -19,6 +19,9 @@ import java.util.concurrent.TimeUnit;
 @Config
 public class BioBuzzPollenShooterServo implements FTCRobotSubsystem {
 
+    // This is the gate servo
+
+
     //*********************************************************************************************
     //          ENUMERATED TYPES
     //
@@ -43,12 +46,9 @@ public class BioBuzzPollenShooterServo implements FTCRobotSubsystem {
 
     private boolean initComplete = false;
 
-
+    private double initPosition = 0.33;
     private double blockPosition = 0.33;
     private double unblockPosition = 0.12;
-
-    //New index position (hood down)  = .06
-    //Max position (hood up)  = .35
 
     private double shutdownPosition = blockPosition;
 
@@ -72,6 +72,7 @@ public class BioBuzzPollenShooterServo implements FTCRobotSubsystem {
     public BioBuzzPollenShooterServo(HardwareMap hardwareMap, Telemetry telemetry) {
         shooterServo = new Servo8863New(SUB_SYSTEM_NAME, hardwareMap, telemetry);
 
+        shooterServo.addPosition("initPosition", initPosition, 250, TimeUnit.MILLISECONDS);
         shooterServo.addPosition("blockPosition", blockPosition, 250, TimeUnit.MILLISECONDS);
         shooterServo.addPosition("unblockPosition", unblockPosition, 250, TimeUnit.MILLISECONDS);
         shooterServo.addPosition("shutdownPosition", shutdownPosition, 250, TimeUnit.MILLISECONDS);
@@ -95,6 +96,11 @@ public class BioBuzzPollenShooterServo implements FTCRobotSubsystem {
     //          Commands
     //*********************************************************************************************
 
+    public void initPosition() {
+        shooterServo.setPosition("initPosition");
+        logCommand("Init Position");
+
+    }
     public void blockPosition() {
         shooterServo.setPosition("blockPosition");
         logCommand("Block position");
