@@ -53,6 +53,7 @@ public class BioBuzzRobot implements FTCRobot {
         POLLEN_SHOOTER_MOTOR("pollenShooterMotor"),
         COLOR_SENSOR_RIGHT("colorSensorRight"),
         COLOR_SENSOR_LEFT("colorSensorLeft"),
+        BEAM_SENSOR("beamSensor"),
         COLOR_SENSOR_CONTROLLER("colorSensorController"),
         INTAKE_MOTOR("intakeMotor"),
         TRANSFER_MOTOR("transferMotor"),

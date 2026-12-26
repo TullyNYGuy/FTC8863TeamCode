@@ -90,7 +90,9 @@ public class ColorSensorUpdatable {
         return sensorOn;
     }
 
-    //*********************************************************************************************
+    public String getSensorName() { return  sensorName; }
+
+ ;   //*********************************************************************************************
     //          Constructors
     //
     // the function that builds the class when an object is created

@@ -5,44 +5,51 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
-public class ColorDistanceSensor implements Lib.FTCLib.OpenCloseSensor {
+public class ColorDistanceSwitch implements OpenClosedSwitch {
+    private final String name;
     private final ColorSensorUpdatable sensor;
     private final double distance;
     private final DistanceUnit distanceUnit;
-    public ColorDistanceSensor(HardwareMap hardwareMap, Telemetry telemetry, String sensorName, double distance, DistanceUnit distanceUnit) {
+    public ColorDistanceSwitch(HardwareMap hardwareMap, Telemetry telemetry, String sensorName, double distance, DistanceUnit distanceUnit) {
+        name = sensorName;
         sensor = new ColorSensorUpdatable(hardwareMap, telemetry, sensorName);
         this.distance = distance;
         this.distanceUnit = distanceUnit;
     }
 
-    public ColorDistanceSensor(ColorSensorUpdatable sensor, double distance, DistanceUnit distanceUnit) {
+    public ColorDistanceSwitch(ColorSensorUpdatable sensor, double distance, DistanceUnit distanceUnit) {
+        name = sensor.getSensorName();
         this.sensor = sensor;
         this.distance = distance;
         this.distanceUnit = distanceUnit;
     }
 
     @Override
-    public void updateState() {
+    public String getName() {
+        return name;
+    }
+
+    public void refreshData() {
         sensor.updateDataDistance();
     }
 
     @Override
-    public OpenCloseState getState() {
+    public OpenClosedState getState() {
 
         if(sensor.getDistance(distanceUnit) <= distance)
-            return OpenCloseState.CLOSED;
+            return OpenClosedState.CLOSED;
         else
-            return OpenCloseState.OPEN;
+            return OpenClosedState.OPEN;
     }
 
     @Override
     public boolean isOpen() {
-        return getState() == OpenCloseState.OPEN;
+        return getState() == OpenClosedState.OPEN;
     }
 
     @Override
     public boolean isClosed() {
-        return getState() == OpenCloseState.CLOSED;
+        return getState() == OpenClosedState.CLOSED;
     }
 
     @Override

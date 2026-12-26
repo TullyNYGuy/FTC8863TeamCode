@@ -2,8 +2,15 @@ package org.firstinspires.ftc.teamcode.opmodes.BioBuzzTest;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.sun.tools.javac.util.List;
 
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.BioBuzzPollenSensorController;
+import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.BioBuzzRobot;
+import org.firstinspires.ftc.teamcode.Lib.FTCLib.ColorDistanceSwitch;
+import org.firstinspires.ftc.teamcode.Lib.FTCLib.OpenClosedSwitch;
+
+import Lib.FTCLib.BeamSensor;
 
 /**
  * This Opmode is a shell for a linear OpMode. Copy this file and fill in your code as indicated.
@@ -20,13 +27,16 @@ public class BioBuzzTestPollenBeamSensor extends LinearOpMode {
 
 
         // Put your initializations here
-        pollenSensor = new BioBuzzPollenSensorController(hardwareMap, telemetry);
+        List<OpenClosedSwitch> beamSensors = List.of(
+                new BeamSensor(hardwareMap, telemetry, BioBuzzRobot.HardwareName.BEAM_SENSOR.hwName, BeamSensor.BeamSensorType.NORMALLY_UNBLOCKED)
+        );
+        pollenSensor = new BioBuzzPollenSensorController(hardwareMap, telemetry, beamSensors);
         // BiobuzIntakeMotor = new DecodeIntakeMotor(hardwareMap, telemetry);
         // Wait for the start button
         telemetry.addData(">", "Press Start to run");
         telemetry.update();
         waitForStart();
-        pollenSensor.colorSensorsOn();
+        pollenSensor.turnSwitchesOn();
 
         // Put your calls here - they will not run in a loop
 

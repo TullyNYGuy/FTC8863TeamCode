@@ -5,6 +5,9 @@ import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.Lib.FTCLib.OpenClosedSwitch;
+
 /**
  * This class supports a switch connected to a digital IO port on the core device interface module.
  * As a switch is pressed, the mechanical stuff inside it can make and lose contact for very short
@@ -40,14 +43,20 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  * phone so that there is a digital device on the digital port and give it a name. You will pass
  * that name into the constructor for the class.
  */
-public class BeamSensor implements OpenClosedSensor {
+public class BeamSensor implements OpenClosedSwitch {
+
     @Override
-    public void updateState() {
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public void refreshData() {
 
     }
 
     @Override
-    public OpenClosedState getState() {
+    public OpenClosedSwitch.OpenClosedState getState() {
         if (getBlocked())
             return OpenClosedState.OPEN;
         else
@@ -116,6 +125,7 @@ public class BeamSensor implements OpenClosedSensor {
     // getter and setter methods
     //*********************************************************************************************
 
+    private final String name;
     private BeamStateInternal currentState = BeamStateInternal.UNBLOCKED;
     private BeamStateInternal nextState = BeamStateInternal.UNBLOCKED;
     private BeamSensorType beamSensorType = BeamSensorType.NORMALLY_UNBLOCKED;
@@ -147,7 +157,8 @@ public class BeamSensor implements OpenClosedSensor {
     // from it
     //*********************************************************************************************
 
-    public BeamSensor(HardwareMap hardwareMap, String switchName, BeamSensorType beamSensorType) {
+    public BeamSensor(HardwareMap hardwareMap, Telemetry telemetry, String switchName, BeamSensorType beamSensorType) {
+        name = switchName;
         beamInput = hardwareMap.get(DigitalChannel.class, switchName);
         beamInput.setMode(DigitalChannel.Mode.INPUT);
         timer = new ElapsedTime();

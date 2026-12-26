@@ -4,12 +4,16 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import org.firstinspires.ftc.teamcode.Lib.FTCLib.Color;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.Configuration;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogOnChange;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogging;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.FTCRobotSubsystem;
+import org.firstinspires.ftc.teamcode.Lib.FTCLib.OpenClosedSwitch;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class BioBuzzPollenSensorController implements FTCRobotSubsystem {
     private enum States {
@@ -56,9 +60,8 @@ public class BioBuzzPollenSensorController implements FTCRobotSubsystem {
     @Override
     public void setDataLog(DataLogging logFile) {
         logCommandOnchange = new DataLogOnChange(logFile);
-        logCommentOnChangeRightSensor = new DataLogOnChange(logFile);
-        logCommentOnChangeLeftSensor = new DataLogOnChange(logFile);
         this.logFile = logFile;
+        if(loggingOn) enableDataLogging();
     }
 
     /**
@@ -69,24 +72,52 @@ public class BioBuzzPollenSensorController implements FTCRobotSubsystem {
     @Override
     public void enableDataLogging() {
         this.loggingOn = true;
+        for(SwitchData item: switches.values()) {
+            item.setLog(new DataLogOnChange(logFile));
+        }
     }
 
     @Override
     public void disableDataLogging() {
         this.loggingOn = false;
+        for(SwitchData item: switches.values()) {
+            item.setLog(null);
+        }
     }
     private DataLogOnChange logCommandOnchange;
-    private DataLogOnChange logCommentOnChangeRightSensor;
-    private DataLogOnChange logCommentOnChangeLeftSensor;
     private DataLogOnChange logStateOnChange;
 
 
 
     private ElapsedTime timer;
-    private final String COLOR_SENSOR_RIGHT_NAME = BioBuzzRobot.HardwareName.COLOR_SENSOR_RIGHT.hwName;
-    private final String COLOR_SENSOR_LEFT_NAME = BioBuzzRobot.HardwareName.COLOR_SENSOR_LEFT.hwName;
     private final String SUB_SYSTEM_NAME = BioBuzzRobot.HardwareName.COLOR_SENSOR_CONTROLLER.hwName;
     private boolean sensorOn = false;
+
+    private class SwitchData {
+        private final OpenClosedSwitch sw;
+        private DataLogOnChange log;
+
+        public SwitchData(@NotNull String switchName, @NotNull OpenClosedSwitch sw, DataLogOnChange log) {
+            this.sw = sw;
+            this.log = log;
+        }
+        private void logComment(@NotNull String comment) {
+            if(log != null) {
+                log.log(getName() + " [" + sw.getName() + "] " + comment);
+            }
+        }
+
+        public OpenClosedSwitch getSwitch() {
+            return sw;
+        }
+
+        public void setLog(DataLogOnChange log) {
+            this.log = log;
+        }
+
+    }
+
+    private Map<String, SwitchData> switches;
 
     public boolean isSensorOn() {
         return sensorOn;
@@ -123,11 +154,29 @@ public class BioBuzzPollenSensorController implements FTCRobotSubsystem {
     // the function that builds the class when an object is created
     // from it
     //*********************************************************************************************
-    public BioBuzzPollenSensorController(HardwareMap hardwareMap, Telemetry telemetry) {
-        intakeColorSensorRight = new ColorSensorA(hardwareMap, telemetry, COLOR_SENSOR_RIGHT_NAME);
-        intakeColorSensorLeft = new ColorSensorB(hardwareMap, telemetry, COLOR_SENSOR_LEFT_NAME);
+    public BioBuzzPollenSensorController(HardwareMap hardwareMap, Telemetry telemetry, List<OpenClosedSwitch> switches) {
+        this.switches = new HashMap<String, SwitchData>();
+        int i = 0;
+        for(OpenClosedSwitch sw: switches) {
+            if(sw == null)
+                throw new IllegalArgumentException("Received null item in the switches list");
+            this.switches.put(sw.getName(), new SwitchData(sw.getName(), sw, null));
+            i++;
+        }
         // turn on the lights
-        colorSensorsOn();
+        turnSwitchesOn();
+        timer = new ElapsedTime();
+    }
+
+    public BioBuzzPollenSensorController(HardwareMap hardwareMap, Telemetry telemetry, Map<String, OpenClosedSwitch> switches) {
+        this.switches = new HashMap<String, SwitchData>();
+        for(Map.Entry<String, OpenClosedSwitch> entry: switches.entrySet()) {
+            if(entry.getValue() == null)
+                throw new IllegalArgumentException("Received null item in the switches map");
+            this.switches.put(entry.getKey(), new SwitchData(entry.getKey(), entry.getValue(), null));
+        }
+        // turn on the lights
+        turnSwitchesOn();
         timer = new ElapsedTime();
     }
 
@@ -143,18 +192,6 @@ public class BioBuzzPollenSensorController implements FTCRobotSubsystem {
         }
     }
 
-    private void logCommentRightSensor(String comment) {
-        if (loggingOn && logFile != null) {
-            logCommentOnChangeRightSensor.log(getName() + " " + comment);
-        }
-    }
-
-    private void logCommentLeftSensor(String comment) {
-        if (loggingOn && logFile != null) {
-            logCommentOnChangeLeftSensor.log(getName() + " " + comment);
-        }
-    }
-
     private void logState() {
         if (loggingOn && logFile != null) {
             logStateOnChange.log(getName() + " state = " + currentState.toString());
@@ -162,56 +199,12 @@ public class BioBuzzPollenSensorController implements FTCRobotSubsystem {
     }
 
     /**
-     * This method gets fresh color data from the color sensor. Communication with the sensor takes
-     * time. So only call this once in each update. Don't combine it with getFreshDistanceFromSensor().
+     * This method gets fresh color data from the switches. Communication with the switches takes
+     * time. So only call this once in each update.
      */
-    private void getFreshColorFromRightSensor() {
-        intakeColorSensorRight.sensor.updateDataColor();
-        // using the just updated HSV values, determine the color seen by the pollen
-        pollenColorRight = intakeColorSensorRight.sensor.getMostLikelyColor();
-        // logComment2("Front Sample color = " + pollenColorRight.toString());
-    }
-
-    private void getFreshDistanceFromRightSensor() {
-        intakeColorSensorRight.sensor.updateDataDistance();
-    }
-
-    private void getFreshDistanceAndColorFromRightSensor() {
-        intakeColorSensorRight.sensor.updateDataDistanceAndColor();
-    }
-
-    private void getFreshColorFromLeftSensor() {
-        intakeColorSensorLeft.sensor.updateDataColor();
-        // using the just updated HSV values, determine the color seen by the pollen
-        pollenColorLeft = intakeColorSensorLeft.sensor.getMostLikelyColor();
-        // logComment2("Front Sample color = " + pollenColorRight.toString());
-    }
-
-    private void getFreshDistanceFromLeftSensor() {
-        intakeColorSensorLeft.sensor.updateDataDistance();
-    }
-
-    private void getFreshDistanceAndColorFromLeftSensor() {
-        intakeColorSensorLeft.sensor.updateDataDistanceAndColor();
-    }
-
-    private boolean isPollenPresentInLeftSensor() {
-        if (intakeColorSensorLeft.sensor.getDistance(DistanceUnit.CM) < 2.8) {
-            logCommentLeftSensor("Pollen present for left sensor");
-            return true;
-        } else {
-            logCommentLeftSensor("Pollen not present for left sensor");
-            return false;
-        }
-    }
-
-    private boolean isPollenPresentInRightSensor() {
-        if (intakeColorSensorRight.sensor.getDistance(DistanceUnit.CM) < 2.8) {
-            logCommentRightSensor("Pollen present for right sensor");
-            return true;
-        } else {
-            logCommentRightSensor("Pollen not present for right sensor");
-            return false;
+    private void getFreshData() {
+        for(SwitchData entry: switches.values()) {
+            entry.sw.refreshData();
         }
     }
 
@@ -223,11 +216,16 @@ public class BioBuzzPollenSensorController implements FTCRobotSubsystem {
     public boolean isPollenPresent() {
         if (sensorOn) {
             getFreshData();
-            if (isPollenPresentInRightSensor() || isPollenPresentInLeftSensor()) {
-                return true;
-            } else {
-                return false;
+            boolean present = true;
+            for(SwitchData entry: switches.values()) {
+                if(entry.sw.isOpen()) {
+                    entry.logComment("Pollen present");
+                    present = false;
+                } else {
+                    entry.logComment("Pollen not present");
+                }
             }
+            return present;
         } else {
             return false;
         }
@@ -240,17 +238,19 @@ public class BioBuzzPollenSensorController implements FTCRobotSubsystem {
             return false;
         }
     }
-    public void colorSensorsOn() {
-        logCommand("Color sensors on");
-        intakeColorSensorRight.sensor.turnSensorOn();
-        intakeColorSensorLeft.sensor.turnSensorOn();
+    public void turnSwitchesOn() {
+        logCommand("Switches on");
+        for(SwitchData entry: switches.values()) {
+            entry.sw.turnOn();
+        }
         sensorOn = true;
     }
 
-    public void colorSensorsOff() {
-        logCommand("Color sensors off");
-        intakeColorSensorRight.sensor.turnSensorOff();
-        intakeColorSensorLeft.sensor.turnSensorOff();
+    public void turnSwitchesOff() {
+        logCommand("Switches off");
+        for(SwitchData entry: switches.values()) {
+            entry.sw.turnOff();
+        }
         sensorOn = false;
     }
 
@@ -258,11 +258,6 @@ public class BioBuzzPollenSensorController implements FTCRobotSubsystem {
         // allow a delay while objects clear out of the area of the sensors
         currentState = States.DELAY_BEFORE_RESETTING_OBJECT_DETECTION;
         timer.reset();
-    }
-
-    private void getFreshData() {
-        getFreshDistanceFromLeftSensor();
-        getFreshDistanceFromRightSensor();
     }
 
     //*********************************************************************************************
