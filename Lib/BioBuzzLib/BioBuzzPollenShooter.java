@@ -348,6 +348,7 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
         // init all of the objects that make up this subsystem
         hoodServo.init(null);
         shooterMotor.init(null);
+        shooterServo.init(null);
         return true;
     }
 }

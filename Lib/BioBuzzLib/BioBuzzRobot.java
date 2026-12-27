@@ -268,6 +268,7 @@ public class BioBuzzRobot implements FTCRobot {
         if (MatchPhase.getMatchPhase() == MatchPhase.AUTONOMOUS) {
             init();
         } else {
+            init();
             dataLog.logData("Robot Init starting");
             timer.reset();
 

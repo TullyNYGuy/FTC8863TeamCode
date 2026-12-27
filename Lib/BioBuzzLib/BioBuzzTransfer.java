@@ -105,11 +105,9 @@ public class BioBuzzTransfer implements FTCRobotSubsystem {
         }
     }
     public void stopTransfer() {
-
             off();
             if(intakeMotor != null)
                 intakeMotor.outtake();
-
     }
 
     @Override
