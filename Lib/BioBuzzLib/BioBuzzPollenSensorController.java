@@ -89,7 +89,7 @@ public class BioBuzzPollenSensorController implements FTCRobotSubsystem {
 
 
 
-    private ElapsedTime timer;
+    private final ElapsedTime timer;
     private final String SUB_SYSTEM_NAME = BioBuzzRobot.HardwareName.COLOR_SENSOR_CONTROLLER.hwName;
     private boolean sensorOn = false;
 
@@ -117,7 +117,7 @@ public class BioBuzzPollenSensorController implements FTCRobotSubsystem {
 
     }
 
-    private Map<String, SwitchData> switches;
+    private final Map<String, SwitchData> switches;
 
     public boolean isSensorOn() {
         return sensorOn;
@@ -156,12 +156,10 @@ public class BioBuzzPollenSensorController implements FTCRobotSubsystem {
     //*********************************************************************************************
     public BioBuzzPollenSensorController(HardwareMap hardwareMap, Telemetry telemetry, List<OpenClosedSwitch> switches) {
         this.switches = new HashMap<String, SwitchData>();
-        int i = 0;
         for(OpenClosedSwitch sw: switches) {
             if(sw == null)
                 throw new IllegalArgumentException("Received null item in the switches list");
             this.switches.put(sw.getName(), new SwitchData(sw.getName(), sw, null));
-            i++;
         }
         // turn on the lights
         turnSwitchesOn();
@@ -169,7 +167,7 @@ public class BioBuzzPollenSensorController implements FTCRobotSubsystem {
     }
 
     public BioBuzzPollenSensorController(HardwareMap hardwareMap, Telemetry telemetry, Map<String, OpenClosedSwitch> switches) {
-        this.switches = new HashMap<String, SwitchData>();
+        this.switches = new HashMap<>();
         for(Map.Entry<String, OpenClosedSwitch> entry: switches.entrySet()) {
             if(entry.getValue() == null)
                 throw new IllegalArgumentException("Received null item in the switches map");
@@ -289,7 +287,7 @@ public class BioBuzzPollenSensorController implements FTCRobotSubsystem {
                     currentState = States.NO_OBJECT_DETECTED;
                 } else {
                     // The object detection delay should be a long time (500ms?). The transfer will continue to run during
-                    // this time but I don't think it will do any damage to the transfer.
+                    // this time, but I don't think it will do any damage to the transfer.
                     if (timer.milliseconds() > objectDetectionDelay) {
                         // The object has been in front of the sensors for a long time. It must be stopped there.
                         // This should be the 4th ball.
