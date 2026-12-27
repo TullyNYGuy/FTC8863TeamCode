@@ -144,8 +144,8 @@ public class BioBuzzTestCounterRollerShooter extends LinearOpMode {
             // instructions
             telemetry.addData("gamepad 1 Y = ", "+" + Integer.toString(courseRPMAdjustment));
             telemetry.addData("gamepad 1 X = ", "6000");
-            telemetry.addData("gamepad 1 B = ", "-" + Integer.toString(courseRPMAdjustment));
-            telemetry.addData("gamepad 1 A = ", "0");
+            telemetry.addData("gamepad 1 A = ", "-" + Integer.toString(courseRPMAdjustment));
+            telemetry.addData("gamepad 1 B = ", "0");
             telemetry.addData("gamepad 1 Dpad up = ", "+" + Integer.toString(fineRPMAdjustment));
             telemetry.addData("gamepad 1 Dpad down = ", "-" + Integer.toString(fineRPMAdjustment));
             telemetry.addData("gamepad 1 Dpad left = ", "Set motor to next rpm");
@@ -154,9 +154,11 @@ public class BioBuzzTestCounterRollerShooter extends LinearOpMode {
             telemetry.addLine();
             // update the user with values
             telemetry.addData("Current Speed = ", rpm);
-            telemetry.addData("Next Speed = ", nextRPM);
-            telemetry.addData("Actual RPM = ", actualRPM);
-            telemetry.addData("Current = ", shooterMotor.getCurrent(CurrentUnit.AMPS));
+            telemetry.addData("Next Speed    = ", nextRPM);
+            // round actual rpm to an int
+            telemetry.addData("Actual RPM    = ", (int) Math.round(actualRPM));
+            // round current to 1 decimal place
+            telemetry.addData("Current       = ", String.format("%.1f", shooterMotor.getCurrent(CurrentUnit.AMPS)));
             telemetry.addData(">", "stop to finish");
             telemetry.update();
 
