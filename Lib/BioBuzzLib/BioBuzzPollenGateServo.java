@@ -17,7 +17,7 @@ import org.firstinspires.ftc.teamcode.Lib.FTCLib.ServoPosition;
 import java.util.concurrent.TimeUnit;
 
 @Config
-public class BioBuzzPollenShooterServo implements FTCRobotSubsystem {
+public class BioBuzzPollenGateServo implements FTCRobotSubsystem {
 
     // This is the gate servo
 
@@ -69,7 +69,7 @@ public class BioBuzzPollenShooterServo implements FTCRobotSubsystem {
     // from it
     //*********************************************************************************************
 
-    public BioBuzzPollenShooterServo(HardwareMap hardwareMap, Telemetry telemetry) {
+    public BioBuzzPollenGateServo(HardwareMap hardwareMap, Telemetry telemetry) {
         shooterServo = new Servo8863New(SUB_SYSTEM_NAME, hardwareMap, telemetry);
 
         shooterServo.addPosition("initPosition", initPosition, 250, TimeUnit.MILLISECONDS);

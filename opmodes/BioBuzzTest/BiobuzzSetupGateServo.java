@@ -3,8 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes.BioBuzzTest;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.BioBuzzPollenShooterServo;
-import org.firstinspires.ftc.teamcode.Lib.DecodeLib.DecodeHoodServo;
+import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.BioBuzzPollenGateServo;
 
 /**
  * This Opmode is a shell for a linear OpMode. Copy this file and fill in your code as indicated.
@@ -14,14 +13,14 @@ import org.firstinspires.ftc.teamcode.Lib.DecodeLib.DecodeHoodServo;
 public class BiobuzzSetupGateServo extends LinearOpMode {
 
     // Put your variable declarations here
-    public BioBuzzPollenShooterServo gateServo;
+    public BioBuzzPollenGateServo gateServo;
 
     @Override
     public void runOpMode() {
 
 
         // Put your initializations here
-        gateServo = new BioBuzzPollenShooterServo(hardwareMap, telemetry);
+        gateServo = new BioBuzzPollenGateServo(hardwareMap, telemetry);
 
         // Wait for the start button
         telemetry.addData(">", "Press Start to run");

@@ -4,12 +4,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
-import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.BioBuzzPollenHoodServo;
-import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.BioBuzzRobot;
-import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.BioBuzzPollenShooterMotor;
-import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.BioBuzzTarget;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.Configuration;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogging;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.FTCRobotSubsystem;
@@ -52,7 +47,7 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
     private BioBuzzPollenShooterMotor shooterMotor;
     private final String SHOOTER_MOTOR_NAME = BioBuzzRobot.HardwareName.POLLEN_SHOOTER_MOTOR.hwName;
     private BioBuzzPollenHoodServo hoodServo;
-    private BioBuzzPollenShooterServo shooterServo;
+    private BioBuzzPollenGateServo shooterServo;
     private BioBuzzTransfer transfer;
 
     //*********************************************************************************************
@@ -138,7 +133,7 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
     {
         shooterMotor = new BioBuzzPollenShooterMotor(hardwareMap, telemetry);
         hoodServo = new BioBuzzPollenHoodServo(hardwareMap, telemetry);
-        shooterServo = new BioBuzzPollenShooterServo(hardwareMap, telemetry);
+        shooterServo = new BioBuzzPollenGateServo(hardwareMap, telemetry);
         this.transfer = transfer;
 //        this.pinpointDrive = pinpointDrive;
     }
