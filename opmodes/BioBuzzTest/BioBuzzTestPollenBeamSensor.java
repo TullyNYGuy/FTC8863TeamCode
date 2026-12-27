@@ -4,18 +4,15 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.sun.tools.javac.util.List;
 
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.BioBuzzPollenSensorController;
 import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.BioBuzzRobot;
-import org.firstinspires.ftc.teamcode.Lib.FTCLib.ColorDistanceSwitch;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.OpenClosedSwitch;
-
-import Lib.FTCLib.BeamSensor;
+import org.firstinspires.ftc.teamcode.Lib.FTCLib.BeamSensor;
 
 /**
  * This Opmode is a shell for a linear OpMode. Copy this file and fill in your code as indicated.
  */
-@TeleOp(name = "BioBuzz Test Pollen", group = "Test")
+@TeleOp(name = "BioBuzz Test Pollen Beam Sensor", group = "Test")
 //@Disabled
 public class BioBuzzTestPollenBeamSensor extends LinearOpMode {
 

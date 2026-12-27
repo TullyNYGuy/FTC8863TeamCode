@@ -1,4 +1,4 @@
-package Lib.FTCLib;
+package org.firstinspires.ftc.teamcode.Lib.FTCLib;
 
 
 import com.qualcomm.robotcore.hardware.DigitalChannel;
@@ -6,7 +6,6 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.Lib.FTCLib.OpenClosedSwitch;
 
 /**
  * This class supports a switch connected to a digital IO port on the core device interface module.
@@ -101,7 +100,7 @@ public class BeamSensor implements OpenClosedSwitch {
     }
 
     public enum BeamSensorType {
-        NORMALLY_UNBLOCKED, NORMALLY_BLOCKED;
+        NORMALLY_BLOCKED, NORMALLY_UNBLOCKED;
     }
 
     public enum Debounce {
@@ -128,7 +127,7 @@ public class BeamSensor implements OpenClosedSwitch {
     private final String name;
     private BeamStateInternal currentState = BeamStateInternal.UNBLOCKED;
     private BeamStateInternal nextState = BeamStateInternal.UNBLOCKED;
-    private BeamSensorType beamSensorType = BeamSensorType.NORMALLY_UNBLOCKED;
+    private BeamSensorType beamSensorType = BeamSensorType.NORMALLY_BLOCKED;
     private boolean bumped = false;
     private final DigitalChannel beamInput;
     private final ElapsedTime timer;
@@ -255,7 +254,7 @@ public class BeamSensor implements OpenClosedSwitch {
         boolean result = false;
         if (beamInput.getState()) {
             // The switch is registering a 1 on the port
-            if (beamSensorType == BeamSensorType.NORMALLY_UNBLOCKED) {
+            if (beamSensorType == BeamSensorType.NORMALLY_BLOCKED) {
                 // A NO switch will be pulled high when released
                 result = false;
             } else {
@@ -264,7 +263,7 @@ public class BeamSensor implements OpenClosedSwitch {
             }
         } else {
             // The switch is registering a 0 on the port
-            if (beamSensorType == BeamSensorType.NORMALLY_UNBLOCKED) {
+            if (beamSensorType == BeamSensorType.NORMALLY_BLOCKED) {
                 // A NO switch will be grounded when pressed
                 result = true;
             } else {
