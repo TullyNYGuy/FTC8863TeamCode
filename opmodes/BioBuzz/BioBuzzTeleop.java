@@ -136,6 +136,7 @@ public class BioBuzzTeleop extends LinearOpMode {
 //                robot.update();
 //            }
         robot.loopTimer.startLoopTimer();
+        robot.pollenShooterController.prepareLongShot();
 
         //*********************************************************************************************
         //             Robot Running after the user hits play on the driver phone

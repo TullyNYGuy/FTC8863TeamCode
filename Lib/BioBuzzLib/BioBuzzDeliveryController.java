@@ -94,7 +94,8 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
             case WAITING_FOR_SHOT_TO_COMPLETE:
                 // if shot is complete
                 // any actions that need to be done after shots are complete
-                if (transferIntakeController.isTransferComplete() == true) {
+                if (transferIntakeController.isShotTransferComplete() == true) {
+                    pollenShooterController.blockServo();
                     currentState = States.NOT_SHOOTING;
                 }
                 break;
