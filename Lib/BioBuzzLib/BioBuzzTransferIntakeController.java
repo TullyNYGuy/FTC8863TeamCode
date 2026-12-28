@@ -99,9 +99,10 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
         return transferMotor.isOn();
     }
 
-    public boolean isTransferComplete() {
+    public boolean isShotTransferComplete() {
         return currentState == States.INTAKING && isPollenShot;
     }
+
     public int getBallCount() {
         return ballCount;
     }
