@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.Configuration;
+import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogOnChange;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogging;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.FTCRobotSubsystem;
 
@@ -50,8 +51,6 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
 
     //todo need to remove the transfer intake controller from this class. The delivery controller should coordinate between this class and the transfer intake controller
     private BioBuzzTransferIntakeController transfer;
-
-    private int RPMTolerance = 300;
 
     //*********************************************************************************************
     //          PROPERTIES AND GETTER and SETTER Methods
@@ -364,6 +363,4 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
         shooterServo.init(null);
         return true;
     }
-
-
 }

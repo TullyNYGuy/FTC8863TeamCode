@@ -65,7 +65,6 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
     public void timedUpdate(double timerValueMsec) {
 
     }
-
     private DataLogOnChange logCommandOnchange;
     private DataLogOnChange logStateOnChange;
 
@@ -107,11 +106,13 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
     public void shootMedium() {
         pollenShooterController.prepareMediumShot();
         currentState = States.PREPARING_TO_SHOOT;
+        logCommand("shoot medium");
     }
 
     public void shootLong() {
         pollenShooterController.prepareLongShot();
         currentState = States.PREPARING_TO_SHOOT;
+        logCommand("shoot long");
     }
 
     //*********************************************************************************************

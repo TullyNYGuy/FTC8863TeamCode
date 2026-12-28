@@ -205,15 +205,11 @@ public class BioBuzzRobot implements FTCRobot {
 //            //subsystemMap.put(sorterMotor.getName(), sorterMotor);
 //        }
 
-        if (capabilities.contains(Subsystem.INTAKE_MOTOR)) {
-            intakeMotor = new BioBuzzIntakeMotor(hardwareMap, telemetry);
-            subsystemMap.put(intakeMotor.getName(), intakeMotor);
-        }
-
         if (capabilities.contains(Subsystem.TRANSFER)) {
-            transferController = new BioBuzzTransferIntakeController(hardwareMap, telemetry,PRELOAD_BALL_COUNT,intakeMotor);
+            transferController = new BioBuzzTransferIntakeController(hardwareMap, telemetry,PRELOAD_BALL_COUNT);
             subsystemMap.put(transferController.getName(), transferController);
         }
+
         if (capabilities.contains(Subsystem.POLLEN_SHOOTER)) {
             pollenShooterController = new BioBuzzPollenShooterController(hardwareMap, telemetry, transferController);
             subsystemMap.put(pollenShooterController.getName(), pollenShooterController);
