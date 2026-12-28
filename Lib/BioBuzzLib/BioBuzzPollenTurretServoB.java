@@ -46,7 +46,7 @@ public class BioBuzzPollenTurretServoB implements FTCRobotSubsystem {
 
     private double initPosition = 0.5;
     private double leftPosition = 0.00;
-    private double rightPosition = 0.1;
+    private double rightPosition = 1.0;
 
     //New index position (hood down)  = .06
     //Max position (hood up)  = .35
@@ -151,7 +151,9 @@ public class BioBuzzPollenTurretServoB implements FTCRobotSubsystem {
     public double getCurrentPosition() {
         return turretServo.getCurrentPosition();
     }
-
+    public void setPosition (double position){
+        turretServo.setPosition(position);
+    }
     public ServoPosition getServoPosition(String positionName) {
         return turretServo.getServoPosition(positionName);
     }
