@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.Lib.BioBuzzLib;
 
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.Configuration;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogOnChange;
@@ -24,6 +26,11 @@ public class BioBuzzTurretRotator implements FTCRobotSubsystem {
     private DataLogOnChange logCommandOnchange;
     private DataLogOnChange logCommentOnChange;
 
+    private BioBuzzPollenTurretServoA servoA;
+    private BioBuzzPollenTurretServoB servoB;
+    private double minTurretAngle = -102.9; //degrees
+    private double maxTurretAngle = 126.7; //degrees
+    public double servoPosition = 0;
     //*********************************************************************************************
     //          PROPERTIES AND GETTER and SETTER Methods
     //
@@ -62,7 +69,7 @@ public class BioBuzzTurretRotator implements FTCRobotSubsystem {
         this.loggingOn = false;
     }
 
-    private String subsystemName;
+    private String subsystemName = BioBuzzRobot.HardwareName.POLLEN_TURRET_ROTATOR.hwName;
 
     //*********************************************************************************************
     //          Constructors
@@ -70,7 +77,10 @@ public class BioBuzzTurretRotator implements FTCRobotSubsystem {
     // the function that builds the class when an object is created
     // from it
     //*********************************************************************************************
-
+    public BioBuzzTurretRotator (HardwareMap hardwareMap, Telemetry telemetry){
+        servoA = new BioBuzzPollenTurretServoA(hardwareMap, telemetry);
+        servoB = new BioBuzzPollenTurretServoB(hardwareMap, telemetry);
+    }
     //*********************************************************************************************
     //          Helper Methods
     //
@@ -97,7 +107,24 @@ public class BioBuzzTurretRotator implements FTCRobotSubsystem {
     //
     // public methods that give the class its functionality
     //*********************************************************************************************
+    public void setAngle(double angle){
+        servoPosition = (angle-minTurretAngle)/(maxTurretAngle-minTurretAngle);
+        servoA.setPosition(servoPosition);
+        servoB.setPosition(servoPosition);
+    }
 
+    public void rotateLeft(){
+        servoA.leftPosition();
+        servoB.leftPosition();
+    }
+
+    public void rotateRight(){
+        servoA.rightPosition();
+        servoB.rightPosition();
+    }
+    public boolean isAngleReached(){
+        return (servoA.isPositionReached() && servoB.isPositionReached());
+    }
     //*********************************************************************************************
     //          METHODS needed to implement FTCRobotSubsystem
     //
@@ -130,6 +157,7 @@ public class BioBuzzTurretRotator implements FTCRobotSubsystem {
 
     @Override
     public boolean init(Configuration config) {
+        setAngle(0);
         return true;
     }
 }

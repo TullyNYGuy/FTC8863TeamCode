@@ -148,7 +148,9 @@ public class BioBuzzPollenTurretServoA implements FTCRobotSubsystem {
     public double getCurrentPosition() {
         return turretServo.getCurrentPosition();
     }
-
+    public void setPosition (double position){
+        turretServo.setPosition(position);
+    }
     public ServoPosition getServoPosition(String positionName) {
         return turretServo.getServoPosition(positionName);
     }

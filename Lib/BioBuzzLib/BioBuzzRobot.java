@@ -39,6 +39,7 @@ public class BioBuzzRobot implements FTCRobot {
         POLLEN_HOOD_SERVO("pollenHoodServo"),
         POLLEN_TURRET_SERVO_A("pollenTurretServoA"),
         POLLEN_TURRET_SERVO_B("pollenTurretServoB"),
+        POLLEN_TURRET_ROTATOR("pollenTurretRotator"),
         POLLEN_SHOOTER_SERVO("pollenShooterServo"),
        // RAMP_SERVO("rampServo"),
         POLLEN_SHOOTER("pollenShooter"),
