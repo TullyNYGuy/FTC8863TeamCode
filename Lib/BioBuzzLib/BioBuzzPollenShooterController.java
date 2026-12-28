@@ -47,10 +47,7 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
     private BioBuzzPollenShooterMotor shooterMotor;
     private final String SHOOTER_MOTOR_NAME = BioBuzzRobot.HardwareName.POLLEN_SHOOTER_MOTOR.hwName;
     private BioBuzzPollenHoodServo hoodServo;
-    private BioBuzzPollenGateServo shooterServo;
-
-    //todo need to remove the transfer intake controller from this class. The delivery controller should coordinate between this class and the transfer intake controller
-    private BioBuzzTransferIntakeController transfer;
+    private BioBuzzPollenGateServo gateServo;
     private DataLogOnChange logCommandOnchange;
     private DataLogOnChange logStateOnChange;
 
@@ -99,7 +96,7 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
         // setup logging for the objects that make up this subsystem
         hoodServo.setDataLog(logFile);
         shooterMotor.setDataLog(logFile);
-        shooterServo.setDataLog(logFile);
+        gateServo.setDataLog(logFile);
         logCommandOnchange = new DataLogOnChange(logFile);
         logStateOnChange = new DataLogOnChange(logFile);
     }
@@ -114,7 +111,7 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
         this.loggingOn = true;
         hoodServo.enableDataLogging();
         shooterMotor.enableDataLogging();
-        shooterServo.enableDataLogging();
+        gateServo.enableDataLogging();
     }
 
     @Override
@@ -122,7 +119,7 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
         this.loggingOn = false;
         hoodServo.disableDataLogging();
         shooterMotor.disableDataLogging();
-        shooterServo.disableDataLogging();
+        gateServo.disableDataLogging();
     }
 
     private final String SUB_SYSTEM_NAME = BioBuzzRobot.HardwareName.POLLEN_SHOOTER.hwName;
@@ -137,13 +134,11 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
      * @param hardwareMap      Hardware map from the FTC robot
      * @param telemetry        The telemetry from the FTC robot
      */
-    public BioBuzzPollenShooterController(HardwareMap hardwareMap, Telemetry telemetry, BioBuzzTransferIntakeController transfer)
+    public BioBuzzPollenShooterController(HardwareMap hardwareMap, Telemetry telemetry)
     {
         shooterMotor = new BioBuzzPollenShooterMotor(hardwareMap, telemetry);
         hoodServo = new BioBuzzPollenHoodServo(hardwareMap, telemetry);
-        shooterServo = new BioBuzzPollenGateServo(hardwareMap, telemetry);
-        //todo need to remove the transfer intake controller from this class. The delivery controller should coordinate between this class and the transfer intake controller
-        this.transfer = transfer;
+        gateServo = new BioBuzzPollenGateServo(hardwareMap, telemetry);
 //        this.pinpointDrive = pinpointDrive;
     }
     //*********************************************************************************************
@@ -237,10 +232,7 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
     }
 
     public void startShooting() {
-        shooterServo.unblockPosition();
-        //todo need to remove the transfer intake controller from this class. The delivery controller should coordinate between this class and the transfer intake controller
-        if(transfer != null)
-            transfer.transferToShooter();
+        gateServo.unblockPosition();
     }
     public void courseRPMIncrease() {
         requestedRPM = requestedRPM + 500;
@@ -322,7 +314,7 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
         // interrupt sets the motors to coast to a stop, not stop suddenly
         shooterMotor.stop();
         hoodServo.initPosition();
-        //todo gate servo needs to be set too
+        gateServo.initPosition();
     }
 
     public int getShooterMotorEncoderCount() {
@@ -358,7 +350,9 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
 
     @Override
     public void shutdown() {
-        //todo need to handle shutdown of subsystems
+        shooterMotor.shutdown();
+        hoodServo.shutdown();
+        gateServo.shutdown();
     }
 
     @Override
@@ -370,7 +364,7 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
         // init all of the objects that make up this subsystem
         hoodServo.init(null);
         shooterMotor.init(null);
-        shooterServo.init(null);
+        gateServo.init(null);
         return true;
     }
     private void logState() {

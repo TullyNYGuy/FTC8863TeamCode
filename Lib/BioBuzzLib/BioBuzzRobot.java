@@ -209,7 +209,7 @@ public class BioBuzzRobot implements FTCRobot {
         }
 
         if (capabilities.contains(Subsystem.POLLEN_SHOOTER)) {
-            pollenShooterController = new BioBuzzPollenShooterController(hardwareMap, telemetry, transferIntakeController);
+            pollenShooterController = new BioBuzzPollenShooterController(hardwareMap, telemetry);
             subsystemMap.put(pollenShooterController.getName(), pollenShooterController);
         }
 

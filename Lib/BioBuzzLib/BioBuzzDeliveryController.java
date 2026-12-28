@@ -166,12 +166,12 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
 
     @Override
     public boolean isInitComplete() {
-        return false;
+        return true;
     }
 
     @Override
     public boolean init(Configuration config) {
-        return false;
+        return true;
     }
 
     @Override
