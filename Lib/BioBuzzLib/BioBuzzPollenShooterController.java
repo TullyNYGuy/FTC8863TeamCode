@@ -47,6 +47,8 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
     private final String SHOOTER_MOTOR_NAME = BioBuzzRobot.HardwareName.POLLEN_SHOOTER_MOTOR.hwName;
     private BioBuzzPollenHoodServo hoodServo;
     private BioBuzzPollenGateServo shooterServo;
+
+    //todo need to remove the transfer intake controller from this class. The delivery controller should coordinate between this class and the transfer intake controller
     private BioBuzzTransferIntakeController transfer;
 
     private int RPMTolerance = 300;
@@ -137,6 +139,7 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
         shooterMotor = new BioBuzzPollenShooterMotor(hardwareMap, telemetry);
         hoodServo = new BioBuzzPollenHoodServo(hardwareMap, telemetry);
         shooterServo = new BioBuzzPollenGateServo(hardwareMap, telemetry);
+        //todo need to remove the transfer intake controller from this class. The delivery controller should coordinate between this class and the transfer intake controller
         this.transfer = transfer;
 //        this.pinpointDrive = pinpointDrive;
     }
@@ -229,6 +232,7 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
 
     public void startShooting() {
         shooterServo.unblockPosition();
+        //todo need to remove the transfer intake controller from this class. The delivery controller should coordinate between this class and the transfer intake controller
         if(transfer != null)
             transfer.transferToShooter();
     }
@@ -310,6 +314,7 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
         // interrupt sets the motors to coast to a stop, not stop suddenly
         shooterMotor.stop();
         hoodServo.initPosition();
+        //todo gate servo needs to be set too
     }
 
     public int getShooterMotorEncoderCount() {
@@ -344,6 +349,7 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
 
     @Override
     public void shutdown() {
+        //todo need to handle shutdown of subsystems
     }
 
     @Override

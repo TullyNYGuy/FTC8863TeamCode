@@ -37,6 +37,7 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
     private BioBuzzIntakeMotor intakeMotor;
     private DataLogOnChange logCommentOnChangeTransfer;
     public BioBuzzTransferIntakeController(HardwareMap hardware, Telemetry telemetry, int initialBallCount, BioBuzzIntakeMotor intakeMotor) {
+        //todo the intake motor should be created here and not passed as an argument
         transferMotor = new BioBuzzTransferMotor(hardware,telemetry);
         colorSensor = new BioBuzzColorSensorController(hardware,telemetry);
         ballCount = initialBallCount; ballInProgress = false;
@@ -54,6 +55,7 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
         intakeMotor.intake();
         transferMotor.transfer();
         currentState = States.INTAKING;
+        //todo add logging for the command
     }
 
     public void transferToShooter() {
@@ -62,12 +64,15 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
         colorSensor.resetObjectDetection();
         transferTimer.reset();
         currentState = States.TRANSFERRING_TO_SHOOTER;
+        //todo add logging for the command
     }
 
     public void off() {
+        //todo is there anything that needs to be done to turn the sensor controller off?
         intakeMotor.off();
         transferMotor.off();
         currentState = States.OFF;
+        //todo add logging for the command
     }
 
     public void outtake() {
@@ -75,6 +80,7 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
         transferMotor.outtake();
         intakeTimer.reset();
         currentState = States.OUTTAKING;
+        //todo add logging for the command
     }
 
     public boolean isOn() {
@@ -94,12 +100,14 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
 
     @Override
     public boolean isInitComplete() {
+        //todo need to add the intake motor too
         return transferMotor.isInitComplete() && colorSensor.isInitComplete();
 
     }
 
     @Override
     public boolean init(Configuration config) {
+        //todo need to add the intake motor too
         return transferMotor.init(config) && colorSensor.init(config);
 
     }
@@ -110,12 +118,15 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
     }
     public void stopTransfer() {
             off();
+            //todo the intake motor should never be null since this class is now creating it
             if(intakeMotor != null)
                 intakeMotor.outtake();
     }
 
     @Override
     public void update() {
+        //todo call the updates for the intake motor, transfer motor and sensor controller
+        //todo add logging of the current state
         switch(currentState) {
             case OFF:
                 // the intake and the transfer are off
@@ -177,6 +188,7 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
 
     @Override
     public void shutdown() {
+        //todo need to call shutdown for the intake motor and sensor controller
         transferMotor.shutdown();
 
     }
@@ -194,6 +206,7 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
     @Override
     public void enableDataLogging() {
         this.loggingOn = true;
+        //todo need to enable data logging for the intake motor
         transferMotor.enableDataLogging();
         colorSensor.enableDataLogging();
     }
@@ -201,6 +214,7 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
     @Override
     public void disableDataLogging() {
         this.loggingOn = false;
+        //todo need to disable data logging for the intake motor
         transferMotor.disableDataLogging();
         colorSensor.disableDataLogging();
 
