@@ -25,7 +25,7 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
     private final int MAX_BALL_COUNT = 4;
     private final int CLEARING_TIME_MS = 2000;
     private BioBuzzTransferMotor transferMotor;
-    private BioBuzzColorSensorController colorSensor;
+    private BioBuzzColorSensorController colorSensorController;
     private int ballCount;
     private boolean ballInProgress;
     private DataLogging logFile;
@@ -35,10 +35,12 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
     private ElapsedTime ballInterval;
     private boolean clearingInProgress = false;
     private BioBuzzIntakeMotor intakeMotor;
-    private DataLogOnChange logCommentOnChangeTransfer;
-    public BioBuzzTransferIntakeController(HardwareMap hardware, Telemetry telemetry, int initialBallCount, BioBuzzIntakeMotor intakeMotor) {
+    private DataLogOnChange logCommandOnchange;
+    private DataLogOnChange logStateOnChange;
+    public BioBuzzTransferIntakeController(HardwareMap hardware, Telemetry telemetry, int initialBallCount) {
         transferMotor = new BioBuzzTransferMotor(hardware,telemetry);
-        colorSensor = new BioBuzzColorSensorController(hardware,telemetry);
+        intakeMotor = new BioBuzzIntakeMotor(hardware, telemetry);
+        colorSensorController = new BioBuzzColorSensorController(hardware,telemetry);
         ballCount = initialBallCount; ballInProgress = false;
         intakeTimer = new ElapsedTime();
         transferTimer = new ElapsedTime();
@@ -59,7 +61,7 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
     public void transferToShooter() {
         transferMotor.transfer();
         // the color sensor will start to detect after a delay that allows the pollen to clear
-        colorSensor.resetObjectDetection();
+        colorSensorController.resetObjectDetection();
         transferTimer.reset();
         currentState = States.TRANSFERRING_TO_SHOOTER;
     }
@@ -94,19 +96,14 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
 
     @Override
     public boolean isInitComplete() {
-        return transferMotor.isInitComplete() && colorSensor.isInitComplete();
+        return transferMotor.isInitComplete() && colorSensorController.isInitComplete();
 
     }
 
     @Override
     public boolean init(Configuration config) {
-        return transferMotor.init(config) && colorSensor.init(config);
+        return transferMotor.init(config) && colorSensorController.init(config);
 
-    }
-    private void logCommentTransfer(String comment) {
-        if (loggingOn && logFile != null) {
-            logCommentOnChangeTransfer.log(getName() + " " + comment);
-        }
     }
     public void stopTransfer() {
             off();
@@ -116,6 +113,10 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
 
     @Override
     public void update() {
+        logState();
+        transferMotor.update();
+        intakeMotor.update();
+        colorSensorController.update();
         switch(currentState) {
             case OFF:
                 // the intake and the transfer are off
@@ -123,11 +124,13 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
             case INTAKING:
                 // the intake and the transfer are running
                 // look for the 4th pollen while we intake
-                if (colorSensor.isObjectPresentLongTerm()) {
+                if (colorSensorController.isObjectPresentLongTerm()) {
                     // there are 4 pollen in the robot
                     transferMotor.off();
+                    logCommand("transfer motor off");
                     // get rid of excess pollen
                     intakeMotor.outtake();
+                    logCommand("intake motor outake");
                     intakeTimer.reset();
                     currentState = States.WAITING_FOR_TRANSFER_WHILE_OUTTAKING;
                 }
@@ -137,6 +140,7 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
                 if (intakeTimer.milliseconds() > 500) {
                     // after this time we assume that any balls have been cleared out of the intake
                     intakeMotor.off();
+                    logCommand("intake motor off");
                     currentState = States.WAITING_FOR_TRANSFER;
                 }
                 break;
@@ -153,13 +157,19 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
                 if (intakeTimer.milliseconds() > 500) {
                     // after this time we assume that any balls have been cleared out of the intake
                     intakeMotor.off();
+                    logCommand("intake motor off");
+
                 }
                 if (transferTimer.milliseconds() > 500) {
                     // we assume all the balls have been shot
                     // start the intake process again automatically
                     isPollenShot = true;
                     intakeMotor.intake();
+                    logCommand("intake motor on");
+
                     transferMotor.transfer();
+                    logCommand("transfer motor on");
+
                     currentState = States.INTAKING;
 
                 }
@@ -168,7 +178,9 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
                 if (intakeTimer.milliseconds() > 1000) {
                     // we assume that all balls are out of the intake and transfer
                     intakeMotor.off();
+                    logCommand("intake motor off");
                     transferMotor.off();
+                    logCommand("transfer motor off");
                     currentState = States.OFF;
                 }
                 break;
@@ -186,8 +198,8 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
         this.logFile = logFile;
         // setup logging for the objects that make up this subsystem
         transferMotor.setDataLog(logFile);
-         colorSensor.setDataLog(logFile);
-        logCommentOnChangeTransfer = new DataLogOnChange(logFile);
+         colorSensorController.setDataLog(logFile);
+        logCommandOnchange = new DataLogOnChange(logFile);
 
     }
 
@@ -195,15 +207,25 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
     public void enableDataLogging() {
         this.loggingOn = true;
         transferMotor.enableDataLogging();
-        colorSensor.enableDataLogging();
+        colorSensorController.enableDataLogging();
     }
 
     @Override
     public void disableDataLogging() {
         this.loggingOn = false;
         transferMotor.disableDataLogging();
-        colorSensor.disableDataLogging();
+        colorSensorController.disableDataLogging();
 
+    }
+    private void logCommand(String command) {
+        if (loggingOn && logFile != null) {
+            logCommandOnchange.log(getName() + " command = " + command);
+        }
+    }
+    private void logState() {
+        if (loggingOn && logFile != null) {
+            logStateOnChange.log(getName() + " state = " + currentState.toString());
+        }
     }
 
     @Override
