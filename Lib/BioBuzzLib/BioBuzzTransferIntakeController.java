@@ -8,8 +8,12 @@ import org.firstinspires.ftc.teamcode.Lib.FTCLib.Configuration;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogOnChange;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogging;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.FTCRobotSubsystem;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
+    private static final Logger log = LoggerFactory.getLogger(BioBuzzTransferIntakeController.class);
+
     private enum States {
         OFF,
         INTAKING,
@@ -65,25 +69,30 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
         logCommand("transfer on");
         // the color sensor will start to detect after a delay that allows the pollen to clear
         colorSensorController.resetObjectDetection();
+        logCommand("reset object detection");
         transferTimer.reset();
+        logCommand("reset transfer timer");
         currentState = States.TRANSFERRING_TO_SHOOTER;
-        //todo add logging for the command
     }
 
     public void off() {
-        //todo is there anything that needs to be done to turn the sensor controller off?
+        colorSensorController.colorSensorsOff();
+        logCommand("color sensors off");
         intakeMotor.off();
+        logCommand("intake off");
         transferMotor.off();
+        logCommand("transfer off");
         currentState = States.OFF;
-        //todo add logging for the command
     }
 
     public void outtake() {
         intakeMotor.outtake();
+        logCommand("intake outake");
         transferMotor.outtake();
+        logCommand("transfer outake");
         intakeTimer.reset();
+        logCommand("reset intake timer");
         currentState = States.OUTTAKING;
-        //todo add logging for the command
     }
 
     public boolean isOn() {
@@ -103,22 +112,22 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
 
     @Override
     public boolean isInitComplete() {
-        //todo need to add the intake motor too
-        return transferMotor.isInitComplete() && colorSensorController.isInitComplete();
-
+        return (transferMotor.isInitComplete()
+                && colorSensorController.isInitComplete()
+                && intakeMotor.isInitComplete());
     }
 
     @Override
     public boolean init(Configuration config) {
-        //todo need to add the intake motor too
-        return transferMotor.init(config) && colorSensorController.init(config);
+        return (transferMotor.init(config)
+                && colorSensorController.init(config)
+                && intakeMotor.init(config));
+
 
     }
     public void stopTransfer() {
-            off();
-        //todo the intake motor should never be null since this class is now creating it
-            if(intakeMotor != null)
-                intakeMotor.outtake();
+        off();
+        intakeMotor.outtake();
     }
 
     @Override
@@ -199,7 +208,8 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
 
     @Override
     public void shutdown() {
-        //todo need to call shutdown for the intake motor and sensor controller
+        intakeMotor.shutdown();
+        colorSensorController.shutdown();
         transferMotor.shutdown();
 
     }
@@ -218,7 +228,7 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
     @Override
     public void enableDataLogging() {
         this.loggingOn = true;
-        //todo need to enable data logging for the intake motor
+        intakeMotor.enableDataLogging();
         transferMotor.enableDataLogging();
         colorSensorController.enableDataLogging();
     }
@@ -226,7 +236,7 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
     @Override
     public void disableDataLogging() {
         this.loggingOn = false;
-        //todo need to disable data logging for the intake motor
+        intakeMotor.disableDataLogging();
         transferMotor.disableDataLogging();
         colorSensorController.disableDataLogging();
 
