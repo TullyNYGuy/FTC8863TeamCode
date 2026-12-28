@@ -56,6 +56,7 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
         intakeMotor.intake();
         transferMotor.transfer();
         currentState = States.INTAKING;
+        //todo add logging for the command
     }
 
     public void transferToShooter() {
@@ -64,12 +65,15 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
         colorSensorController.resetObjectDetection();
         transferTimer.reset();
         currentState = States.TRANSFERRING_TO_SHOOTER;
+        //todo add logging for the command
     }
 
     public void off() {
+        //todo is there anything that needs to be done to turn the sensor controller off?
         intakeMotor.off();
         transferMotor.off();
         currentState = States.OFF;
+        //todo add logging for the command
     }
 
     public void outtake() {
@@ -77,6 +81,7 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
         transferMotor.outtake();
         intakeTimer.reset();
         currentState = States.OUTTAKING;
+        //todo add logging for the command
     }
 
     public boolean isOn() {
