@@ -1,0 +1,198 @@
+package org.firstinspires.ftc.teamcode.Lib.BioBuzzLib;
+
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.Lib.FTCLib.Configuration;
+import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogOnChange;
+import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogging;
+import org.firstinspires.ftc.teamcode.Lib.FTCLib.FTCRobotSubsystem;
+
+public class BioBuzzDeliveryController implements FTCRobotSubsystem {
+
+    //*********************************************************************************************
+    //          ENUMERATED TYPES
+    //
+    // user defined types
+    //
+    //*********************************************************************************************
+
+    private enum States {
+
+        // Shooter specific states
+        NOT_SHOOTING,
+        PREPARING_TO_SHOOT,
+        WAITING_FOR_SHOT_TO_COMPLETE,
+
+        SHOOTING_ALL
+    }
+    //*********************************************************************************************
+    //          PRIVATE DATA FIELDS
+    //
+    // can be accessed only by this class, or by using the public
+    // getter and setter methods
+    //*********************************************************************************************
+
+    private States currentState = States.NOT_SHOOTING;
+    private BioBuzzPollenShooterController pollenShooterController;
+    private BioBuzzTransferIntakeController transferIntakeController;
+
+    private final String SUB_SYSTEM_NAME = BioBuzzRobot.HardwareName.DELIVERY_CONTROLLER.hwName;
+    /**
+     * Property that holds a log file
+     */
+    private DataLogging logFile;
+
+    public void setDataLog(DataLogging logFile) {
+        logCommandOnchange = new DataLogOnChange(logFile);
+        this.logFile = logFile;
+    }
+
+    /**
+     * Property that holds whether data is being logged into the log file.
+     */
+    private boolean loggingOn = false;
+
+    public void enableDataLogging() {
+        this.loggingOn = true;
+    }
+
+    public void disableDataLogging() {
+        this.loggingOn = false;
+    }
+
+    @Override
+    public void timedUpdate(double timerValueMsec) {
+
+    }
+
+    private DataLogOnChange logCommandOnchange;
+    private DataLogOnChange logStateOnChange;
+
+    //*********************************************************************************************
+    //          COMMANDS
+    //
+    // can be accessed only
+    // by this class
+    //*********************************************************************************************
+    public void update() {
+        switch (currentState) {
+            case NOT_SHOOTING:
+                break;
+            case PREPARING_TO_SHOOT:
+                if (pollenShooterController.isReadyToShoot()) {
+                    // tell the intake transfer to shoot
+                    // tell the shooter to shoot
+                    // next state is waiting for shot to complete
+                }
+                break;
+            case WAITING_FOR_SHOT_TO_COMPLETE:
+                // if shot is complete
+                // any actions that need to be done after shots are complete
+                currentState = States.NOT_SHOOTING;
+            break;
+            case SHOOTING_ALL:
+                if (transferIntakeController.isTransferComplete() == true) {
+                    currentState = States.NOT_SHOOTING;
+                }
+                break;
+
+        }
+    }
+
+    public void shootShort() {
+        pollenShooterController.shootShort();
+        currentState = States.PREPARING_TO_SHOOT;
+    }
+
+    public void shootMedium() {
+        pollenShooterController.shootMedium();
+        currentState = States.PREPARING_TO_SHOOT;
+    }
+
+    public void shootLong() {
+        pollenShooterController.shootLong();
+        currentState = States.PREPARING_TO_SHOOT;
+    }
+
+    //*********************************************************************************************
+    //          PROPERTIES AND GETTER and SETTER Methods
+    //
+    // allow access to private data fields for example setMotorPower,
+    // getPositionInTermsOfAttachment
+    //*********************************************************************************************
+
+    //*********************************************************************************************
+    //          PROPERTIES AND GETTER and SETTER Methods For Implementing FTCRobotSubsystem
+    //
+    // allow access to private data fields for example setMotorPower,
+    // getPositionInTermsOfAttachment
+    //*********************************************************************************************
+
+    //*********************************************************************************************
+    //          Constructors
+    //
+    // the function that builds the class when an object is created
+    // from it
+    //*********************************************************************************************
+    public BioBuzzDeliveryController(Telemetry telemetry,
+                                     BioBuzzPollenShooterController pollenShooterController,
+                                     BioBuzzTransferIntakeController transferIntakeController) {
+        this.pollenShooterController = pollenShooterController;
+        this.transferIntakeController = transferIntakeController;
+    }
+    //*********************************************************************************************
+    //          Helper Methods
+    //
+    // methods that aid or support the major functions in the class
+    //*********************************************************************************************
+
+    @Override
+    public String getName() {
+        return SUB_SYSTEM_NAME;
+    }
+
+    @Override
+    public boolean isInitComplete() {
+        return false;
+    }
+
+    @Override
+    public boolean init(Configuration config) {
+        return false;
+    }
+
+    @Override
+    public void shutdown() {
+    }
+
+    /*
+    private void logCommand(String command) {
+        if (loggingOn && logFile != null) {
+            logCommandOnchange.log(getName() + " command = " + command);
+        }
+    }
+    private void logState() {
+        if (loggingOn && logFile != null) {
+            logStateOnChange.log(getName() + " state = " + currentState.toString());
+        }
+    }
+    */
+    //*********************************************************************************************
+    //          MAJOR METHODS
+    //
+    // public methods that give the class its functionality
+    //*********************************************************************************************
+    //*********************************************************************************************
+    //          Public status
+    //*********************************************************************************************
+
+    //*********************************************************************************************
+    //          METHODS needed to implement FTCRobotSubsystem
+    //
+    // public methods that give the class its functionality
+    //*********************************************************************************************
+
+}
+
+

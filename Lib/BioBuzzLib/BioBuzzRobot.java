@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.Lib.BioBuzzLib;
 
-import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -8,14 +7,8 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 
-import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.BioBuzzIntakeMotor;
-
-import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.BioBuzzRobotModes;
-
-import org.firstinspires.ftc.teamcode.Lib.BioBuzzLib.BioBuzzTarget;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.AllianceColorTeamLocation;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.Color;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.Configuration;
@@ -25,7 +18,6 @@ import org.firstinspires.ftc.teamcode.Lib.FTCLib.FTCRobotSubsystem;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.LoopTimer;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.MatchPhase;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.RobotPosition;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -60,7 +52,8 @@ public class BioBuzzRobot implements FTCRobot {
         SORTER_CONTROLLER("sorterController"),
         SORTER_MOTOR("sorterMotor"),
       //TURNTABLE_MOTOR("turntableMotor"),
-        INDICATOR_LIGHT("indicatorLight");
+        INDICATOR_LIGHT("indicatorLight"),
+        DELIVERY_CONTROLLER("deliveryController");
 
         public final String hwName;
 
@@ -83,6 +76,7 @@ public class BioBuzzRobot implements FTCRobot {
         INTAKE_MOTOR,
         //TRANSFER_MOTOR,
         TRANSFER,
+        DELIVERY_CONTROLLER
         //COLOR_SENSOR_CONTROLLER,
        // RAMP_SERVO, // END OF SORTER CONTROLLER OBJECTS
        // SORTER_CONTROLLER,
@@ -114,14 +108,15 @@ public class BioBuzzRobot implements FTCRobot {
     // this is the PedroPathing drivetrain
     // public BioBuzzMecanumDrive mecanumDrive;
    // public BioBuzzTurntableMotor turntableMotor;
-    public BioBuzzPollenShooter pollenShooter;
+    public BioBuzzPollenShooterController pollenShooterController;
+    public BioBuzzDeliveryController deliveryController;
    // public BioBuzzShooterMotor shooterMotor;
     //public BioBuzzHoodServo hoodServo;
 
     //public BioBuzzSorterMotor sorterMotor;
 
     public BioBuzzIntakeMotor intakeMotor;
-    public BioBuzzTransfer transfer;
+    public BioBuzzTransferIntakeController transferController;
    // public BioBuzzColorSensorController colorSensorController;
     //public BioBuzzRampServo rampServo;
    // public BioBuzzSorterController sorterController;
@@ -215,12 +210,17 @@ public class BioBuzzRobot implements FTCRobot {
         }
 
         if (capabilities.contains(Subsystem.TRANSFER)) {
-            transfer = new BioBuzzTransfer(hardwareMap, telemetry,PRELOAD_BALL_COUNT,intakeMotor);
-            subsystemMap.put(transfer.getName(), transfer);
+            transferController = new BioBuzzTransferIntakeController(hardwareMap, telemetry,PRELOAD_BALL_COUNT,intakeMotor);
+            subsystemMap.put(transferController.getName(), transferController);
         }
         if (capabilities.contains(Subsystem.POLLEN_SHOOTER)) {
-            pollenShooter = new BioBuzzPollenShooter(hardwareMap, telemetry, transfer);
-            subsystemMap.put(pollenShooter.getName(), pollenShooter);
+            pollenShooterController = new BioBuzzPollenShooterController(hardwareMap, telemetry, transferController);
+            subsystemMap.put(pollenShooterController.getName(), pollenShooterController);
+        }
+
+        if (capabilities.contains(Subsystem.DELIVERY_CONTROLLER)) {
+            deliveryController = new BioBuzzDeliveryController(telemetry, pollenShooterController, transferController);
+            subsystemMap.put(deliveryController.getName(), deliveryController);
         }
 //        if (capabilities.contains(Subsystem.COLOR_SENSOR_CONTROLLER)) {
 //            colorSensorController = new BioBuzzColorSensorController(hardwareMap, telemetry);

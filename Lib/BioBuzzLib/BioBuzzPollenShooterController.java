@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.Lib.FTCLib.Configuration;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogging;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.FTCRobotSubsystem;
 
-public class BioBuzzPollenShooter implements FTCRobotSubsystem {
+public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
 
     //*********************************************************************************************
     //          ENUMERATED TYPES
@@ -29,7 +29,6 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
         AUTOMATIC;
     }
     private ShooterControlMode controlMode = ShooterControlMode.MANUAL;
-
     public ShooterControlMode getControlMode() {
         return controlMode;
     }
@@ -48,7 +47,9 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
     private final String SHOOTER_MOTOR_NAME = BioBuzzRobot.HardwareName.POLLEN_SHOOTER_MOTOR.hwName;
     private BioBuzzPollenHoodServo hoodServo;
     private BioBuzzPollenGateServo shooterServo;
-    private BioBuzzTransfer transfer;
+    private BioBuzzTransferIntakeController transfer;
+
+    private int RPMTolerance = 300;
 
     //*********************************************************************************************
     //          PROPERTIES AND GETTER and SETTER Methods
@@ -67,7 +68,9 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
         shooterMotor.setRPM(this.requestedRPM);
     }
 
-
+    public HoodPositions getHoodPosition() {
+        return hoodPosition;
+    }
 
     double robotRangeToTarget;
 
@@ -129,7 +132,7 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
      * @param hardwareMap      Hardware map from the FTC robot
      * @param telemetry        The telemetry from the FTC robot
      */
-    public BioBuzzPollenShooter(HardwareMap hardwareMap, Telemetry telemetry, BioBuzzTransfer transfer)
+    public BioBuzzPollenShooterController(HardwareMap hardwareMap, Telemetry telemetry, BioBuzzTransferIntakeController transfer)
     {
         shooterMotor = new BioBuzzPollenShooterMotor(hardwareMap, telemetry);
         hoodServo = new BioBuzzPollenHoodServo(hardwareMap, telemetry);
@@ -229,7 +232,6 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
         if(transfer != null)
             transfer.transferToShooter();
     }
-
     public void courseRPMIncrease() {
         requestedRPM = requestedRPM + 500;
         setRequestedRPM(requestedRPM);
@@ -296,6 +298,11 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
         shooterMotor.setPower(power);
     }
 
+    //checks to see if RPM and hood position is reached
+    public boolean isReadyToShoot() {
+        return hoodServo.isPositionReached() && shooterMotor.isShooterMotorAtCorrectSpeed();
+    }
+
     /**
      * Stops the gearbox, sets the servo hood to init position
      */
@@ -351,4 +358,6 @@ public class BioBuzzPollenShooter implements FTCRobotSubsystem {
         shooterServo.init(null);
         return true;
     }
+
+
 }

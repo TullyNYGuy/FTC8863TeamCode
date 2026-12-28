@@ -304,11 +304,13 @@ public class BioBuzzGamepad {
             // this was a new button press, not a button held down for a while
             // put the command to be executed here
             //robot.robotModes.setDirectionSwap(BioBuzzRobotModes.DirectionSwap.INVERSED);
+            robot.transferController.stopTransfer();
         }
 
         if (gamepad1DpadLeft.buttonPress(gamepad1.dpad_left)) {
             // this was a new button press, not a button held down for a while
             // put the command to be executed here
+            robot.pollenShooterController.off();
         }
 
         if (gamepad1DpadRight.buttonPress(gamepad1.dpad_right)) {
@@ -372,7 +374,6 @@ public class BioBuzzGamepad {
         if (gamepad2RightBumper.buttonPress(gamepad2.right_bumper)) {
             // this was a new button press, not a button held down for a while
             // put the command to be executed here
-            robot.transfer.stopTransfer();
         }
 
         if (gamepad2LeftBumper.buttonPress(gamepad2.left_bumper)) {
@@ -383,38 +384,38 @@ public class BioBuzzGamepad {
         if (gamepad2a.buttonPress(gamepad2.a)) {
             // this was a new button press, not a button held down for a while
             // put the command to be executed here
-            robot.pollenShooter.off();
+            robot.pollenShooterController.off();
         }
 
         if (gamepad2b.buttonPress(gamepad2.b)) {
             // this was a new button press, not a button held down for a while
             // put the command to be executed here
-            robot.pollenShooter.shootMedium();
+            robot.deliveryController.shootMedium();
         }
 
         if (gamepad2y.buttonPress(gamepad2.y)) {
             // this was a new button press, not a button held down for a while
             // put the command to be executed here
-            robot.pollenShooter.shootLong();
+            robot.deliveryController.shootLong();
         }
 
         if (gamepad2x.buttonPress(gamepad2.x)) {
             // this was a new button press, not a button held down for a while
             // put the command to be executed here
-           robot.pollenShooter.shootShort();
+            robot.deliveryController.shootShort();
         }
 
         if (gamepad2DpadUp.buttonPress(gamepad2.dpad_up)) {
             // this was a new button press, not a button held down for a while
             // put the command to be executed here
-            robot.pollenShooter.startShooting();
+            robot.pollenShooterController.startShooting();
         }
 
         if (gamepad2DpadDown.buttonPress(gamepad2.dpad_down)) {
             // this was a new button press, not a button held down for a while
             // put the command to be executed here
             robot.intakeMotor.off();
-            robot.transfer.off();
+            robot.transferController.off();
         }
 
         if (gamepad2DpadLeft.buttonPress(gamepad2.dpad_left)) {
@@ -429,7 +430,7 @@ public class BioBuzzGamepad {
             // this was a new button press, not a button held down for a while
             // put the command to be executed here
             robot.intakeMotor.intake();
-            robot.transfer.intake();
+            robot.transferController.intake();
         }
 
         if (gamepad2LeftStickButton.buttonPress(gamepad2.left_stick_button)) {

@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogOnChange;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.DataLogging;
 import org.firstinspires.ftc.teamcode.Lib.FTCLib.FTCRobotSubsystem;
 
-public class BioBuzzTransfer implements FTCRobotSubsystem {
+public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
     private enum States {
         OFF,
         INTAKING,
@@ -20,6 +20,7 @@ public class BioBuzzTransfer implements FTCRobotSubsystem {
     }
     private States currentState = States.OFF;
 
+    private boolean isPollenShot = false;
     private final String SUB_SYSTEM_NAME = BioBuzzRobot.HardwareName.TRANSFER.hwName;
     private final int MAX_BALL_COUNT = 4;
     private final int CLEARING_TIME_MS = 2000;
@@ -35,7 +36,7 @@ public class BioBuzzTransfer implements FTCRobotSubsystem {
     private boolean clearingInProgress = false;
     private BioBuzzIntakeMotor intakeMotor;
     private DataLogOnChange logCommentOnChangeTransfer;
-    public BioBuzzTransfer(HardwareMap hardware, Telemetry telemetry,int initialBallCount, BioBuzzIntakeMotor intakeMotor) {
+    public BioBuzzTransferIntakeController(HardwareMap hardware, Telemetry telemetry, int initialBallCount, BioBuzzIntakeMotor intakeMotor) {
         transferMotor = new BioBuzzTransferMotor(hardware,telemetry);
         colorSensor = new BioBuzzColorSensorController(hardware,telemetry);
         ballCount = initialBallCount; ballInProgress = false;
@@ -80,6 +81,9 @@ public class BioBuzzTransfer implements FTCRobotSubsystem {
         return transferMotor.isOn();
     }
 
+    public boolean isTransferComplete() {
+        return currentState == States.INTAKING && isPollenShot;
+    }
     public int getBallCount() {
         return ballCount;
     }
@@ -142,6 +146,7 @@ public class BioBuzzTransfer implements FTCRobotSubsystem {
                 // sit here waiting for a command to transfer to the shooter
                 break;
             case TRANSFERRING_TO_SHOOTER:
+                isPollenShot = false;
                 // the transfer is running. The intake may be running backwards clearing balls, or it may be off.
                 // if the driver immediately request shots then we might still be running the intake
                 // backwards to clear the intake while the shooting starts
@@ -152,9 +157,11 @@ public class BioBuzzTransfer implements FTCRobotSubsystem {
                 if (transferTimer.milliseconds() > 500) {
                     // we assume all the balls have been shot
                     // start the intake process again automatically
+                    isPollenShot = true;
                     intakeMotor.intake();
                     transferMotor.transfer();
                     currentState = States.INTAKING;
+
                 }
                 break;
             case OUTTAKING:
