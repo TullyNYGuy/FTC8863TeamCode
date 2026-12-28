@@ -51,6 +51,8 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
 
     //todo need to remove the transfer intake controller from this class. The delivery controller should coordinate between this class and the transfer intake controller
     private BioBuzzTransferIntakeController transfer;
+    private DataLogOnChange logCommandOnchange;
+    private DataLogOnChange logStateOnChange;
 
     //*********************************************************************************************
     //          PROPERTIES AND GETTER and SETTER Methods
@@ -98,6 +100,8 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
         hoodServo.setDataLog(logFile);
         shooterMotor.setDataLog(logFile);
         shooterServo.setDataLog(logFile);
+        logCommandOnchange = new DataLogOnChange(logFile);
+        logStateOnChange = new DataLogOnChange(logFile);
     }
 
     /**
@@ -322,6 +326,7 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
 
     @Override
     public void update() {
+        logState();
         shooterMotor.update();
         switch (controlMode) {
             case MANUAL:
@@ -362,5 +367,15 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
         shooterMotor.init(null);
         shooterServo.init(null);
         return true;
+    }
+    private void logState() {
+        if (loggingOn && logFile != null) {
+            logStateOnChange.log(getName() + " state = " + controlMode.toString());
+        }
+    }
+    private void logCommand(String command) {
+        if (loggingOn && logFile != null) {
+            logCommandOnchange.log(getName() + " command = " + command);
+        }
     }
 }
