@@ -81,17 +81,14 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
                 break;
             case PREPARING_TO_SHOOT:
                 if (pollenShooterController.isReadyToShoot()) {
-                    // tell the intake transfer to shoot
-                    // tell the shooter to shoot
-                    // next state is waiting for shot to complete
+                    pollenShooterController.startShooting();
+                    transferIntakeController.transferToShooter();
+                    currentState = States.WAITING_FOR_SHOT_TO_COMPLETE;
                 }
                 break;
             case WAITING_FOR_SHOT_TO_COMPLETE:
                 // if shot is complete
                 // any actions that need to be done after shots are complete
-                currentState = States.NOT_SHOOTING;
-            break;
-            case SHOOTING_ALL:
                 if (transferIntakeController.isTransferComplete() == true) {
                     currentState = States.NOT_SHOOTING;
                 }
@@ -101,17 +98,17 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
     }
 
     public void shootShort() {
-        pollenShooterController.shootShort();
+        pollenShooterController.prepareShortShot();
         currentState = States.PREPARING_TO_SHOOT;
     }
 
     public void shootMedium() {
-        pollenShooterController.shootMedium();
+        pollenShooterController.prepareMediumShot();
         currentState = States.PREPARING_TO_SHOOT;
     }
 
     public void shootLong() {
-        pollenShooterController.shootLong();
+        pollenShooterController.prepareLongShot();
         currentState = States.PREPARING_TO_SHOOT;
     }
 

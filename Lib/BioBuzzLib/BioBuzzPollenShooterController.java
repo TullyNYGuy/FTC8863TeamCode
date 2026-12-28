@@ -207,20 +207,20 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
     // public methods that give the class its functionality
     //*********************************************************************************************
 
-    public void shootLong() {
+    public void prepareLongShot() {
         if (controlMode == ShooterControlMode.MANUAL) {
             shooterMotor.runAtRPMForLongShot();
             setHoodPosition(HoodPositions.LONG);
         }
     }
 
-    public void shootMedium() {
+    public void prepareMediumShot() {
         if (controlMode == ShooterControlMode.MANUAL) {
             shooterMotor.runAtRPMForMediumShot();
             setHoodPosition(HoodPositions.MEDIUM);
         }
     }
-    public void shootShort() {
+    public void prepareShortShot() {
         if (controlMode == ShooterControlMode.MANUAL) {
             shooterMotor.runAtRPMForShortShot();
             setHoodPosition(HoodPositions.SHORT);
@@ -261,7 +261,7 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
     /**
      * Set the rpm to 0, but does not change the hood position
      */
-    public void off() {
+    public void shooterMotorOff() {
         setRequestedRPM(0);
     }
 

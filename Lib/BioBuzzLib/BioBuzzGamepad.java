@@ -310,7 +310,6 @@ public class BioBuzzGamepad {
         if (gamepad1DpadLeft.buttonPress(gamepad1.dpad_left)) {
             // this was a new button press, not a button held down for a while
             // put the command to be executed here
-            robot.pollenShooterController.off();
         }
 
         if (gamepad1DpadRight.buttonPress(gamepad1.dpad_right)) {
@@ -384,7 +383,7 @@ public class BioBuzzGamepad {
         if (gamepad2a.buttonPress(gamepad2.a)) {
             // this was a new button press, not a button held down for a while
             // put the command to be executed here
-            robot.pollenShooterController.off();
+            robot.pollenShooterController.shooterMotorOff();
         }
 
         if (gamepad2b.buttonPress(gamepad2.b)) {
