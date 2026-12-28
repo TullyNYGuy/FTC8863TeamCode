@@ -54,13 +54,15 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
 
     public void intake() {
         intakeMotor.intake();
+        logCommand("intake on");
         transferMotor.transfer();
+        logCommand("transfer on");
         currentState = States.INTAKING;
-        //todo add logging for the command
     }
 
     public void transferToShooter() {
         transferMotor.transfer();
+        logCommand("transfer on");
         // the color sensor will start to detect after a delay that allows the pollen to clear
         colorSensorController.resetObjectDetection();
         transferTimer.reset();
