@@ -200,6 +200,7 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
         transferMotor.setDataLog(logFile);
          colorSensorController.setDataLog(logFile);
         logCommandOnchange = new DataLogOnChange(logFile);
+        logStateOnChange = new DataLogOnChange(logFile);
 
     }
 

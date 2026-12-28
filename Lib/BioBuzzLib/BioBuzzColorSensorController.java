@@ -57,6 +57,7 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
     @Override
     public void setDataLog(DataLogging logFile) {
         logCommandOnchange = new DataLogOnChange(logFile);
+        logStateOnChange = new DataLogOnChange(logFile);
         logCommentOnChangeRightSensor = new DataLogOnChange(logFile);
         logCommentOnChangeLeftSensor = new DataLogOnChange(logFile);
         this.logFile = logFile;

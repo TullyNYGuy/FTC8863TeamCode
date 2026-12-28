@@ -304,7 +304,7 @@ public class BioBuzzGamepad {
             // this was a new button press, not a button held down for a while
             // put the command to be executed here
             //robot.robotModes.setDirectionSwap(BioBuzzRobotModes.DirectionSwap.INVERSED);
-            robot.transferController.stopTransfer();
+            robot.transferIntakeController.stopTransfer();
         }
 
         if (gamepad1DpadLeft.buttonPress(gamepad1.dpad_left)) {
@@ -413,14 +413,13 @@ public class BioBuzzGamepad {
         if (gamepad2DpadDown.buttonPress(gamepad2.dpad_down)) {
             // this was a new button press, not a button held down for a while
             // put the command to be executed here
-            robot.intakeMotor.off();
-            robot.transferController.off();
+            robot.transferIntakeController.off();
         }
 
         if (gamepad2DpadLeft.buttonPress(gamepad2.dpad_left)) {
             // this was a new button press, not a button held down for a while
             // put the command to be executed here
-            robot.intakeMotor.outtake();
+            robot.transferIntakeController.outtake();
         }
 
         if (gamepad2DpadRight.buttonPress(gamepad2.dpad_right)) {
@@ -428,8 +427,7 @@ public class BioBuzzGamepad {
             //robot.intakeBucketController.setupForDelivery();
             // this was a new button press, not a button held down for a while
             // put the command to be executed here
-            robot.intakeMotor.intake();
-            robot.transferController.intake();
+            robot.transferIntakeController.intake();
         }
 
         if (gamepad2LeftStickButton.buttonPress(gamepad2.left_stick_button)) {

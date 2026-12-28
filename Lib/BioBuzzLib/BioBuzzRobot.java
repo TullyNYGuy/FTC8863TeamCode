@@ -115,9 +115,7 @@ public class BioBuzzRobot implements FTCRobot {
     //public BioBuzzHoodServo hoodServo;
 
     //public BioBuzzSorterMotor sorterMotor;
-
-    public BioBuzzIntakeMotor intakeMotor;
-    public BioBuzzTransferIntakeController transferController;
+    public BioBuzzTransferIntakeController transferIntakeController;
    // public BioBuzzColorSensorController colorSensorController;
     //public BioBuzzRampServo rampServo;
    // public BioBuzzSorterController sorterController;
@@ -206,17 +204,17 @@ public class BioBuzzRobot implements FTCRobot {
 //        }
 
         if (capabilities.contains(Subsystem.TRANSFER)) {
-            transferController = new BioBuzzTransferIntakeController(hardwareMap, telemetry,PRELOAD_BALL_COUNT);
-            subsystemMap.put(transferController.getName(), transferController);
+            transferIntakeController = new BioBuzzTransferIntakeController(hardwareMap, telemetry,PRELOAD_BALL_COUNT);
+            subsystemMap.put(transferIntakeController.getName(), transferIntakeController);
         }
 
         if (capabilities.contains(Subsystem.POLLEN_SHOOTER)) {
-            pollenShooterController = new BioBuzzPollenShooterController(hardwareMap, telemetry, transferController);
+            pollenShooterController = new BioBuzzPollenShooterController(hardwareMap, telemetry, transferIntakeController);
             subsystemMap.put(pollenShooterController.getName(), pollenShooterController);
         }
 
         if (capabilities.contains(Subsystem.DELIVERY_CONTROLLER)) {
-            deliveryController = new BioBuzzDeliveryController(telemetry, pollenShooterController, transferController);
+            deliveryController = new BioBuzzDeliveryController(telemetry, pollenShooterController, transferIntakeController);
             subsystemMap.put(deliveryController.getName(), deliveryController);
         }
 //        if (capabilities.contains(Subsystem.COLOR_SENSOR_CONTROLLER)) {

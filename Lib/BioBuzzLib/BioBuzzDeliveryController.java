@@ -45,6 +45,7 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
 
     public void setDataLog(DataLogging logFile) {
         logCommandOnchange = new DataLogOnChange(logFile);
+        logStateOnChange = new DataLogOnChange(logFile);
         this.logFile = logFile;
     }
 
@@ -82,7 +83,9 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
             case PREPARING_TO_SHOOT:
                 if (pollenShooterController.isReadyToShoot()) {
                     pollenShooterController.startShooting();
+                    logCommand("start shooting");
                     transferIntakeController.transferToShooter();
+                    logCommand("start transfer to shooter");
                     currentState = States.WAITING_FOR_SHOT_TO_COMPLETE;
                 }
                 break;
@@ -146,6 +149,8 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
             logStateOnChange = new DataLogOnChange(logFile);
         }
     }
+
+
     //*********************************************************************************************
     //          Helper Methods
     //
