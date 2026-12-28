@@ -240,6 +240,11 @@ public class BioBuzzTransferIntakeController implements FTCRobotSubsystem {
         }
     }
 
+    public void displayState(Telemetry telemetry) {
+        telemetry.addLine(getName() + " state = " + currentState.toString());
+        colorSensorController.displayState(telemetry);
+    }
+
     @Override
     public void timedUpdate(double timerValueMsec) {
 

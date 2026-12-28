@@ -166,6 +166,10 @@ public class BioBuzzColorSensorController implements FTCRobotSubsystem {
         }
     }
 
+    public void displayState(Telemetry telemetry) {
+        telemetry.addLine(getName() + " state = " + currentState.toString());
+    }
+
     /**
      * This method gets fresh color data from the color sensor. Communication with the sensor takes
      * time. So only call this once in each update. Don't combine it with getFreshDistanceFromSensor().

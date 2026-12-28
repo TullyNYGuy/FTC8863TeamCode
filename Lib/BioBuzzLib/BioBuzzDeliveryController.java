@@ -83,8 +83,10 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
             case PREPARING_TO_SHOOT:
                 if (pollenShooterController.isReadyToShoot()) {
                     pollenShooterController.startShooting();
+                    //todo the controller will log this in its command. No need for it here.
                     logCommand("start shooting");
                     transferIntakeController.transferToShooter();
+                    //todo the controller will log this in its command. No need for it here.
                     logCommand("start transfer to shooter");
                     currentState = States.WAITING_FOR_SHOT_TO_COMPLETE;
                 }
@@ -143,7 +145,7 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
                                      BioBuzzTransferIntakeController transferIntakeController) {
         this.pollenShooterController = pollenShooterController;
         this.transferIntakeController = transferIntakeController;
-
+        //todo remove this. setDataLog() already handles this
         if (logFile != null) {
             logCommandOnchange = new DataLogOnChange(logFile);
             logStateOnChange = new DataLogOnChange(logFile);
@@ -186,6 +188,10 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
         if (loggingOn && logFile != null) {
             logStateOnChange.log(getName() + " state = " + currentState.toString());
         }
+    }
+
+    public void displayState(Telemetry telemetry) {
+        telemetry.addLine(getName() + " state = " + currentState.toString());
     }
 
     //*********************************************************************************************

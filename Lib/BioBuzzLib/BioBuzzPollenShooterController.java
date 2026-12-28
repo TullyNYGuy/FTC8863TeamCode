@@ -217,6 +217,7 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
         if (controlMode == ShooterControlMode.MANUAL) {
             shooterMotor.runAtRPMForLongShot();
             setHoodPosition(HoodPositions.LONG);
+            //todo log the command
         }
     }
 
@@ -224,12 +225,14 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
         if (controlMode == ShooterControlMode.MANUAL) {
             shooterMotor.runAtRPMForMediumShot();
             setHoodPosition(HoodPositions.MEDIUM);
+            //todo log the command
         }
     }
     public void prepareShortShot() {
         if (controlMode == ShooterControlMode.MANUAL) {
             shooterMotor.runAtRPMForShortShot();
             setHoodPosition(HoodPositions.SHORT);
+            //todo log the command
         }
     }
 
@@ -270,6 +273,7 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
      */
     public void shooterMotorOff() {
         setRequestedRPM(0);
+        //todo log the command
     }
 
     public void setHoodPosition(HoodPositions hoodPosition) {
@@ -283,6 +287,7 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
         if (hoodPosition == HoodPositions.LONG) {
             hoodServo.longPosition();
         }
+        //todo log the command
     }
 
     public double getActualRPM() {
@@ -373,6 +378,11 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
             logStateOnChange.log(getName() + " state = " + controlMode.toString());
         }
     }
+
+    public void displayControlMode(Telemetry telemetry) {
+        telemetry.addLine(getName() + " state = " + controlMode.toString());
+    }
+
     private void logCommand(String command) {
         if (loggingOn && logFile != null) {
             logCommandOnchange.log(getName() + " command = " + command);
