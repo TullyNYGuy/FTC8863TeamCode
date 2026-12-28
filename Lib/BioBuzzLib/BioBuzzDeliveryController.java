@@ -76,6 +76,7 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
     // by this class
     //*********************************************************************************************
     public void update() {
+        logState();
         switch (currentState) {
             case NOT_SHOOTING:
                 break;
@@ -100,6 +101,7 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
     public void shootShort() {
         pollenShooterController.prepareShortShot();
         currentState = States.PREPARING_TO_SHOOT;
+        logCommand("shoot short");
     }
 
     public void shootMedium() {
@@ -137,6 +139,11 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
                                      BioBuzzTransferIntakeController transferIntakeController) {
         this.pollenShooterController = pollenShooterController;
         this.transferIntakeController = transferIntakeController;
+
+        if (logFile != null) {
+            logCommandOnchange = new DataLogOnChange(logFile);
+            logStateOnChange = new DataLogOnChange(logFile);
+        }
     }
     //*********************************************************************************************
     //          Helper Methods
@@ -163,7 +170,7 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
     public void shutdown() {
     }
 
-    /*
+
     private void logCommand(String command) {
         if (loggingOn && logFile != null) {
             logCommandOnchange.log(getName() + " command = " + command);
@@ -174,7 +181,7 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
             logStateOnChange.log(getName() + " state = " + currentState.toString());
         }
     }
-    */
+
     //*********************************************************************************************
     //          MAJOR METHODS
     //
