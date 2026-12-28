@@ -231,9 +231,14 @@ public class BioBuzzPollenShooterController implements FTCRobotSubsystem {
         }
     }
 
-    public void startShooting() {
+    public void unblockServo() {
         gateServo.unblockPosition();
     }
+
+    public void blockServo() {
+        gateServo.blockPosition();
+    }
+
     public void courseRPMIncrease() {
         requestedRPM = requestedRPM + 500;
         setRequestedRPM(requestedRPM);
