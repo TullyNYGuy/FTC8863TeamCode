@@ -187,6 +187,7 @@ public class BioBuzzTeleop extends LinearOpMode {
             // feedback on the driver station
             robot.transferIntakeController.displayState(telemetry);
             robot.pollenShooterController.displayControlMode(telemetry);
+            robot.deliveryController.displayState(telemetry);
 
             //gamepad.displayGamepad1JoystickValues(telemetry);
             //gamepad.displayGamepad2JoystickValues(telemetry);
