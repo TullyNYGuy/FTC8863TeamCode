@@ -82,7 +82,7 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
                 break;
             case PREPARING_TO_SHOOT:
                 if (pollenShooterController.isReadyToShoot()) {
-                    pollenShooterController.startShooting();
+                    pollenShooterController.unblockServo();
                     //todo the controller will log this in its command. No need for it here.
                     logCommand("start shooting");
                     transferIntakeController.transferToShooter();
@@ -105,19 +105,19 @@ public class BioBuzzDeliveryController implements FTCRobotSubsystem {
     public void shootShort() {
         pollenShooterController.prepareShortShot();
         currentState = States.PREPARING_TO_SHOOT;
-        logCommand("shoot short");
+        logCommand("prepare to shoot short");
     }
 
     public void shootMedium() {
         pollenShooterController.prepareMediumShot();
         currentState = States.PREPARING_TO_SHOOT;
-        logCommand("shoot medium");
+        logCommand("prepare to shoot medium");
     }
 
     public void shootLong() {
         pollenShooterController.prepareLongShot();
         currentState = States.PREPARING_TO_SHOOT;
-        logCommand("shoot long");
+        logCommand("prepare to shoot long");
     }
 
     //*********************************************************************************************
