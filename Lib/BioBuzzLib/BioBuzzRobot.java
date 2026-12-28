@@ -30,29 +30,32 @@ public class BioBuzzRobot implements FTCRobot {
     public enum HardwareName {
         IMU("imu"),
 
+        // mecanum drive
         FRONT_LEFT_DRIVE_MOTOR("leftFrontMotor"),
         FRONT_RIGHT_DRIVE_MOTOR("rightFrontMotor"),
         REAR_LEFT_DRIVE_MOTOR("leftRearMotor"),
         REAR_RIGHT_DRIVE_MOTOR("rightRearMotor"),
         MECANUM_DRIVE("mecanumDrive"),
         //LIMELIGHT("limelight"),
+
+        // shooter
         POLLEN_HOOD_SERVO("pollenHoodServo"),
+        POLLEN_SHOOTER_SERVO("pollenShooterServo"),
+        POLLEN_SHOOTER("pollenShooterController"),
+        POLLEN_SHOOTER_MOTOR("pollenShooterMotor"),
+
+        // turret
         POLLEN_TURRET_SERVO_A("pollenTurretServoA"),
         POLLEN_TURRET_SERVO_B("pollenTurretServoB"),
         POLLEN_TURRET_ROTATOR("pollenTurretRotator"),
-        POLLEN_SHOOTER_SERVO("pollenShooterServo"),
-       // RAMP_SERVO("rampServo"),
-        POLLEN_SHOOTER("pollenShooter"),
-        POLLEN_SHOOTER_MOTOR("pollenShooterMotor"),
+
+        // intake / transfer
         COLOR_SENSOR_RIGHT("colorSensorRight"),
         COLOR_SENSOR_LEFT("colorSensorLeft"),
         COLOR_SENSOR_CONTROLLER("colorSensorController"),
         INTAKE_MOTOR("intakeMotor"),
         TRANSFER_MOTOR("transferMotor"),
-        TRANSFER("transfer"),
-        SORTER_CONTROLLER("sorterController"),
-        SORTER_MOTOR("sorterMotor"),
-      //TURNTABLE_MOTOR("turntableMotor"),
+        TRANSFER("transferIntakeController"),
         INDICATOR_LIGHT("indicatorLight"),
         DELIVERY_CONTROLLER("deliveryController");
 
@@ -68,22 +71,13 @@ public class BioBuzzRobot implements FTCRobot {
     public enum Subsystem {
       //  IMU,
         MECANUM_DRIVE,
-       // TURNTABLE_MOTOR,
         POLLEN_SHOOTER, // BALL SHOOTER IS MADE UP OF:
-        //SHOOTER_MOTOR,
-       // HOOD_SERVO,
-        // SORTER CONTROLLER IS MADE UP OF:
-       // SORTER_MOTOR,
         INTAKE_MOTOR,
         //TRANSFER_MOTOR,
         TRANSFER,
         DELIVERY_CONTROLLER
-        //COLOR_SENSOR_CONTROLLER,
-       // RAMP_SERVO, // END OF SORTER CONTROLLER OBJECTS
-       // SORTER_CONTROLLER,
+
        // LIMELIGHT3A,
-        //TURNTABLE_CONTROLLER,
-        //INDICATOR_LIGHT;
     }
 
     Set<Subsystem> capabilities;
